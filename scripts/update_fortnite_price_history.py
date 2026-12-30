@@ -55,7 +55,7 @@ def main():
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(
-        json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\\n",
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
     print(f"Saved {len(items)} historical price records to {OUTPUT}")
