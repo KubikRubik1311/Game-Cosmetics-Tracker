@@ -30,5 +30,6 @@ jobs:
             echo "Catalogue is already up to date"
           else
             git commit -m "Refresh Fortnite cosmetics catalogue"
+            git pull --rebase origin main
             git push
           fi
