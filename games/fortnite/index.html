@@ -16,7 +16,7 @@
 <title>Fortnite Cosmetics Tracker | Cosmetic Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/styles.css"><link rel="stylesheet" href="../../assets/css/game-page.css"><link rel="stylesheet" href="../../assets/css/fortnite-catalog.css?v=20261231-5">
+<link rel="stylesheet" href="../../assets/css/styles.css"><link rel="stylesheet" href="../../assets/css/game-page.css"><link rel="stylesheet" href="../../assets/css/fortnite-catalog.css?v=20261231-6">
 <script src="../../assets/js/game-page.js?v=20261231-2" defer></script><script src="../../assets/js/fortnite-catalog.js?v=20261231-13" defer></script>
 </head>
 <body class="tracker-page">
@@ -24,18 +24,8 @@
 <main class="tracker-main" data-game data-name="Fortnite" data-status-en="IN DEVELOPMENT" data-status-ru="В РАЗРАБОТКЕ" data-description-en="Outfits, emotes, pickaxes, gliders and other Fortnite cosmetics." data-description-ru="Облики, эмоции, кирки, дельтапланы и другая косметика Fortnite.">
 <a class="back-link" href="../../index.html#games">← All games</a>
 <section class="tracker-hero" data-mark="FO"><div class="tracker-kicker">COSMETIC TRACKER</div><h1>Fortnite</h1><p>Outfits, emotes, pickaxes, gliders and other Fortnite cosmetics.</p><span class="tracker-status">IN DEVELOPMENT</span></section>
-<section class="tracker-section official-shop-card" aria-labelledby="official-shop-title">
-<div class="catalog-notice">
-<div class="tracker-kicker" data-i18n="shopKicker">EPIC GAMES · OFFICIAL</div>
-<h2 id="official-shop-title" data-i18n="shopTitle">Fortnite Item Shop</h2>
-<p data-i18n="shopIntro">Open the live Fortnite shop directly on the official Epic Games website. View current offers, item details and prices there.</p>
-<div class="tracker-actions"><a class="button button-primary" href="./shop/" data-i18n="shopOpenPage">Open shop page</a><a class="button button-quiet" href="https://www.fortnite.com/item-shop" target="_blank" rel="noopener noreferrer" data-i18n="shopOfficial">Official Epic Games shop ↗</a></div>
-</div>
-</section>
-<section class="tracker-section catalogue-groups" id="sets-section" hidden><div class="catalog-heading"><div><h2 id="sets-title">Cosmetic sets</h2><p id="sets-intro"></p></div></div><div class="sets-grid" id="cosmetic-sets"></div></section>
-<section class="tracker-section catalogue-groups" id="bundles-section" hidden><div class="catalog-heading"><div><h2 id="bundles-title">Current shop bundles</h2><p id="bundles-intro"></p></div></div><div class="bundles-grid" id="cosmetic-bundles"></div></section>
-<section class="tracker-section fortnite-catalog" aria-labelledby="catalog-title">
-<div class="catalog-heading"><div><div class="tracker-kicker" data-i18n="catalogKicker">COMMUNITY CATALOGUE</div><h2 id="catalog-title" data-i18n="catalogTitle">Fortnite cosmetics</h2><p data-i18n="catalogIntro">Browse the public cosmetics catalogue. Search by name and narrow results by type or rarity.</p></div><div class="catalog-count" id="catalog-count" aria-live="polite">—</div></div><p class="catalog-progress" id="catalog-progress">Loaded: — / 22 970</p>
+<section class="tracker-section fortnite-catalog" aria-labelledby="catalog-title"><div class="catalog-shop-link"><a class="button button-quiet" href="./shop/">Открыть отдельную страницу магазина Fortnite ↗</a></div>
+<div class="catalog-heading"><div><div class="tracker-kicker" data-i18n="catalogKicker">COMMUNITY CATALOGUE</div><h2 id="catalog-title" data-i18n="catalogTitle">Fortnite cosmetics</h2><p data-i18n="catalogIntro">Browse the public cosmetics catalogue. Search by name and narrow results by type or rarity.</p></div><div class="catalog-count" id="catalog-count" aria-live="polite">—</div></div><p class="catalog-progress" id="catalog-progress">Loaded: —</p>
 <div class="catalog-controls"><label class="catalog-search"><span aria-hidden="true">⌕</span><input id="cosmetic-search" type="search" placeholder="Search by name or ID..." autocomplete="off" data-i18n-placeholder="searchPlaceholder"></label><label class="catalog-select-label"><span id="cosmetic-type-label">Type</span><select id="cosmetic-type"><option value="all" data-i18n="allTypes">All types</option></select></label><label class="catalog-select-label"><span id="cosmetic-rarity-label">Rarity</span><select id="cosmetic-rarity"><option value="all" data-i18n="allRarities">All rarities</option></select></label><label class="catalog-select-label"><span id="cosmetic-series-label">Series</span><select id="cosmetic-series"><option value="all">All series</option></select></label><label class="catalog-select-label"><span id="cosmetic-set-label">Set</span><select id="cosmetic-set"><option value="all">All sets</option></select></label><label class="catalog-select-label"><span id="cosmetic-obtain-label">Availability</span><select id="cosmetic-obtain"><option value="all" data-i18n="allObtain">All availability</option><option value="shop" data-i18n="inShop">In current shop</option><option value="not-shop" data-i18n="notInShop">Not in current shop</option></select></label><label class="catalog-select-label"><span id="cosmetic-price-label">Price</span><select id="cosmetic-price"><option value="all" data-i18n="allPrices">Any price</option><option value="yes" data-i18n="hasPrice">Price available</option><option value="no" data-i18n="noPrice">No current price</option></select></label></div>
 <div class="catalog-status" id="catalog-status" role="status" aria-live="polite"><span class="catalog-spinner"></span><span data-i18n="loading">Loading the catalogue…</span></div>
 <div class="cosmetic-grid" id="cosmetic-grid"></div>
