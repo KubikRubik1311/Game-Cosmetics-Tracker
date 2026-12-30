@@ -1,35 +1,27 @@
 # Game Cosmetics Tracker
 
-An independent, multi-game fan project for exploring and tracking in-game cosmetic items.
+An independent, multi-game fan project for browsing and tracking cosmetic content.
 
 ## Current status
 
-The repository currently contains the responsive homepage prototype. No Fortnite API has been connected yet. It includes:
-- A multi-game directory
-- Search and status filters
-- Responsive navigation for mobile
-- Project, features, community and disclaimer sections
+The site is a static HTML, CSS and JavaScript project hosted with GitHub Pages. It does not use a backend, virtual machine, code obfuscation, or encrypted application code.
 
-**Important:** live cosmetic catalogues, item-shop history, user accounts, notifications and game data integrations are not implemented yet. The homepage does not claim to provide live tracking.
+- **Fortnite:** live catalogue page with search and filters, item detail pages, current shop information and a limited historical price dataset. The data sources are third-party and unofficial; historical price coverage is incomplete.
+- **League of Legends:** live champion-skin catalogue using Riot Games Data Dragon public static data. It supports search, champion filtering and shuffled display order. Data Dragon does not provide current skin prices or acquisition methods in this dataset, so the tracker does not invent them.
+- **Other listed games:** individual information pages exist, but their live cosmetic catalogues are not connected yet. They remain marked as planned until reliable sources and permitted data are available.
 
-## Planned direction
+## Data and accuracy
 
-1. Build the first Fortnite cosmetics catalogue and item history.
-2. Verify data-source API terms, rate limits, image rights and attribution before integration.
-3. Add more game trackers as separate modules.
-4. Improve feedback and contact channels; add community features only when there is a real place and moderation plan.
-5. Improve search discoverability with accurate page metadata, sitemap and search-engine registration.
+- Catalogue entries must come from an identifiable data source.
+- Missing prices, release dates or acquisition methods are shown as unavailable rather than guessed.
+- A bundle price must never be presented as the individual price of every item inside it.
+- Public data sources may be unofficial and may have incomplete coverage or update delays.
+- Game artwork and trademarks remain the property of their respective owners. The project is an independent fan project and is not affiliated with or endorsed by game publishers.
 
 ## Development
 
-This is a static HTML, CSS and JavaScript project. No build step or package installation is required.
-
-Open `index.html` in a browser to preview locally.
-
-## Independence and trademarks
-
-This is an unofficial fan-made project and is not affiliated with, endorsed by, or sponsored by Epic Games, Riot Games, Valve, Psyonix or any other game publisher. All game names, logos and related marks belong to their respective owners. The homepage includes the disclaimer required by Epic's Fan Content Policy. Use of game-related data and assets will be reviewed against the relevant terms and licenses.
+No build step or package installation is required. The site uses ordinary HTML, CSS and JavaScript files.
 
 ## Contact
 
-Project feedback: [Danyahubsupport@gmail.com](mailto:Danyahubsupport@gmail.com). The address is used for project feedback and suggestions.
+Project feedback: [Danyahubsupport@gmail.com](mailto:Danyahubsupport@gmail.com).
