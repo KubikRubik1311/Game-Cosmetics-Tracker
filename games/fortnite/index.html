@@ -6,15 +6,22 @@
 <title>Fortnite Cosmetics Tracker | Cosmetic Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/styles.css"><link rel="stylesheet" href="../../assets/css/game-page.css">
-<script src="../../assets/js/game-page.js" defer></script>
+<link rel="stylesheet" href="../../assets/css/styles.css"><link rel="stylesheet" href="../../assets/css/game-page.css"><link rel="stylesheet" href="../../assets/css/fortnite-catalog.css">
+<script src="../../assets/js/game-page.js" defer></script><script src="../../assets/js/fortnite-catalog.js" defer></script>
 </head>
 <body class="tracker-page">
 <header class="site-header"><a class="brand" href="../../index.html"><span class="brand-mark">C<span>·</span></span><span class="brand-name">COSMETIC<span>TRACKER</span></span></a><button class="language-toggle" type="button" aria-label="Switch language">RU</button></header>
 <main class="tracker-main" data-game data-name="Fortnite" data-status-en="IN DEVELOPMENT" data-status-ru="В РАЗРАБОТКЕ" data-description-en="Outfits, emotes, pickaxes, gliders and other Fortnite cosmetics." data-description-ru="Облики, эмоции, кирки, дельтапланы и другая косметика Fortnite.">
 <a class="back-link" href="../../index.html#games">← All games</a>
 <section class="tracker-hero" data-mark="FO"><div class="tracker-kicker">COSMETIC TRACKER</div><h1>Fortnite</h1><p>Outfits, emotes, pickaxes, gliders and other Fortnite cosmetics.</p><span class="tracker-status">IN DEVELOPMENT</span></section>
-<section class="tracker-section"><h2>Cosmetic categories</h2><div class="category-grid"><article class="category-tile"><b>Character cosmetics</b><span>Browse outfits, skins and character appearance options.</span></article><article class="category-tile"><b>Equipment & items</b><span>Explore game-specific cosmetic equipment and customisation.</span></article><article class="category-tile"><b>Collections & history</b><span>Follow releases, sets and historical appearances when verified data is available.</span></article></div>
-<div class="catalog-notice"><h3>The catalogue is not connected yet</h3><p>This game has its own page, but its live cosmetic catalogue and item history are not available yet. We will publish entries only after checking reliable data sources and usage permissions.</p><div class="tracker-actions"><a class="button button-primary feedback-link" href="mailto:Danyahubsupport@gmail.com?subject=Cosmetic%20Tracker%20suggestion">Suggest a feature</a><a class="button button-quiet" href="../../index.html#games">All games</a></div></div></section>
+<section class="tracker-section fortnite-catalog" aria-labelledby="catalog-title">
+<div class="catalog-heading"><div><div class="tracker-kicker" data-i18n="catalogKicker">LIVE DATA CATALOGUE</div><h2 id="catalog-title" data-i18n="catalogTitle">Fortnite cosmetics</h2><p data-i18n="catalogIntro">Browse the public cosmetics catalogue. Search by name and narrow results by type or rarity.</p></div><div class="catalog-count" id="catalog-count" aria-live="polite">—</div></div>
+<div class="catalog-controls"><label class="catalog-search"><span aria-hidden="true">⌕</span><input id="cosmetic-search" type="search" placeholder="Search cosmetics..." autocomplete="off" data-i18n-placeholder="searchPlaceholder"></label><label class="catalog-select-label"><span data-i18n="typeLabel">Type</span><select id="cosmetic-type"><option value="all" data-i18n="allTypes">All types</option></select></label><label class="catalog-select-label"><span data-i18n="rarityLabel">Rarity</span><select id="cosmetic-rarity"><option value="all" data-i18n="allRarities">All rarities</option></select></label></div>
+<div class="catalog-status" id="catalog-status" role="status" aria-live="polite"><span class="catalog-spinner"></span><span data-i18n="loading">Loading the catalogue…</span></div>
+<div class="cosmetic-grid" id="cosmetic-grid"></div>
+<div class="catalog-bottom"><button class="button button-quiet" id="load-more" type="button" hidden data-i18n="loadMore">Load more</button></div>
+<p class="catalog-source"><span data-i18n="sourceLabel">Data source:</span> <a href="https://fortnite-api.com/" target="_blank" rel="noopener noreferrer">Fortnite-API</a>. <span data-i18n="sourceNotice">Independent, unofficial data service. Fortnite and its assets belong to Epic Games. Cosmetic Tracker is not affiliated with or endorsed by Epic Games.</span></p>
+<div class="catalog-feedback"><a class="feedback-link" href="mailto:Danyahubsupport@gmail.com?subject=Cosmetic%20Tracker%20suggestion" data-i18n="feedback">Suggest a correction or feature</a></div>
+</section>
 </main><footer class="tracker-footer">Created by Danya within the Danya Hub ecosystem · Independent fan project</footer>
 </body></html>
