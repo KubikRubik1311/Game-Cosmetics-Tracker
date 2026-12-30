@@ -22,8 +22,6 @@
     const t=words[lang]; document.documentElement.lang=lang;
     $("#cosmetic-search").placeholder=t.search;
     $("#catalog-title").textContent=lang==="ru"?"Косметика Fortnite":"Fortnite cosmetics";
-    $("#sets-title").textContent=t.setTitle;$("#sets-intro").textContent=t.setIntro;
-    $("#bundles-title").textContent=t.bundleTitle;$("#bundles-intro").textContent=t.bundleIntro;
     $("#catalog-source-note").textContent=t.source;
     const setFirst=(el,s)=>{if(el?.options.length)el.options[0].textContent=s;};
     setFirst(type,t.types);setFirst(rarity,t.rarities);setFirst(series,t.series);setFirst($("#cosmetic-set"),t.sets);setFirst(obtain,t.availability);setFirst(price,t.price);
