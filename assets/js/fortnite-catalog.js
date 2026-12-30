@@ -78,9 +78,24 @@
   async function load(){
     const id=++token;items=[];shopMap=new Map();historyMap=new Map();bundles=[];limit=pageSize;grid.innerHTML="";status.hidden=false;status.classList.remove("catalog-error");status.textContent=words[lang].loading;count.textContent="—";
     try{
-      const [a,b,h]=await Promise.all([fetch(api+"?language="+lang,{cache:"no-store"}),fetch(shopApi+"?language="+lang,{cache:"no-store"}),fetch(historyApi,{cache:"force-cache"})]);
-      if(!a.ok)throw Error("catalogue "+a.status);const data=await a.json(),shopData=b.ok?await b.json():null,historyData=h.ok?await h.json():null;if(id!==token)return;
+      const results=await Promise.allSettled([
+        fetch(api+"?language="+lang,{cache:"no-store"}),
+        fetch(shopApi+"?language="+lang,{cache:"no-store"}),
+        fetch(historyApi,{cache:"force-cache"})
+      ]);
+      if(results[0].status!=="fulfilled")throw Error("catalogue request failed: "+results[0].reason);
+      const a=results[0].value;
+      if(!a.ok)throw Error("catalogue "+a.status);
+      const data=await a.json();
+      if(id!==token)return;
       if(data.status!==200||!Array.isArray(data.data))throw Error("invalid catalogue payload");
+      let shopData=null,historyData=null;
+      if(results[1].status==="fulfilled"&&results[1].value.ok){
+        try{shopData=await results[1].value.json();}catch(e){}
+      }
+      if(results[2].status==="fulfilled"&&results[2].value.ok){
+        try{historyData=await results[2].value.json();}catch(e){}
+      }
       if(shopData?.status===200)buildShop(shopData.data);
       historyMap=new Map(Object.entries(historyData?.items||{}));
       const unique=new Map();for(const x of data.data){if(!x?.id||!x?.name||blocked.has(typeOf(x)))continue;if(!unique.has(x.id))unique.set(x.id,x);}items=[...unique.values()].sort((a,b)=>addedOf(b)-addedOf(a));
