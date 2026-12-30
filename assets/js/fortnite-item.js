@@ -26,8 +26,8 @@ document.querySelector("#item-description").textContent=item.description||t.unkn
 document.querySelector("#item-kicker").textContent="FORTNITE · "+(label(item.type)||"COSMETIC").toUpperCase();
 document.querySelector("#item-art").innerHTML=image?'<img src="'+safe(image)+'" alt="'+safe(item.name)+'" referrerpolicy="no-referrer">':'<span>✦</span>';
 document.querySelector("#item-badges").innerHTML='<span class="item-badge">'+safe(label(item.type)||t.unknown)+'</span><span class="item-badge">'+safe(label(item.rarity)||t.unknown)+'</span>'+(item.series?.value?'<span class="item-badge">'+safe(item.series.value)+'</span>':"");
-const price=shop?Number(shop.finalPrice).toLocaleString():"";
-const priceLabel=shop?(shop.bundle?t.bundlePrice:t.individual)+" · "+price+" V-Bucks":t.unknown;
+const rawPrice=shop?.price??shop?.finalPrice??null;const price=rawPrice!==null&&rawPrice!==undefined?Number(rawPrice).toLocaleString(lang==="ru"?"ru-RU":"en-US"):"";
+const priceLabel=shop?(shop.bundle?t.bundlePrice:t.individual)+(price?" · "+price+" V-Bucks":" · "+t.unknown):t.unknown;
 const acquisition=shop?(shop.bundle?t.bundle+" — "+(shop.bundleName||""):t.current):t.unknownMethod;
 const state=document.querySelector("#item-acquisition");state.textContent=acquisition;state.classList.toggle("warning",!shop);
 const rows=[
@@ -57,8 +57,8 @@ const item=catalog.data.find(x=>x.id===id&&!blocked.has(typeOf(x)));
 if(!item){status.hidden=true;errorBox.hidden=false;errorBox.textContent=words[lang].notFound;return;}
 let offer=null;
 for(const entry of shopData?.data?.entries||[]){
-const products=entry.brItems||[];
-if(products.some(x=>x.id===id&&!blocked.has(typeOf(x)))){offer={finalPrice:entry.finalPrice,bundle:products.length>1||!!entry.bundle?.name,bundleName:entry.bundle?.name||""};break;}
+const products=[...(entry.brItems||[]),...(entry.tracks||[]),...(entry.instruments||[]),...(entry.cars||[])];
+if(products.some(x=>x.id===id&&!blocked.has(typeOf(x)))){offer={price:entry.finalPrice??entry.price??entry.prices?.finalPrice??null,bundle:products.length>1||!!entry.bundle?.name,bundleName:entry.bundle?.name||""};break;}
 }
 renderItem(item,offer);
 }catch(e){status.hidden=true;errorBox.hidden=false;errorBox.textContent=words[lang].error;}
