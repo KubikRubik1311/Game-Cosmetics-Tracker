@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131d">
+<meta name="description" content="Fortnite cosmetic details, rarity, series, current Item Shop price and verified acquisition information.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cosmetic Tracker">
+<meta property="og:title" content="Fortnite cosmetic details | Cosmetic Tracker">
+<meta property="og:description" content="View Fortnite cosmetic details and current shop availability.">
+<meta name="twitter:card" content="summary">
+<title>Fortnite cosmetic | Cosmetic Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="../../assets/css/styles.css"><link rel="stylesheet" href="../../assets/css/game-page.css">
+<style>
+.item-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;margin-top:30px}
+.item-art{display:grid;place-items:center;min-height:320px;padding:22px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 50% 35%,#34344d,#1b2030 68%)}
+.item-art img{width:100%;height:100%;max-height:440px;object-fit:contain}
+.item-info{padding:26px;border:1px solid var(--line);border-radius:20px;background:#171c29}
+.item-info h1{font:700 clamp(28px,5vw,44px)/1.1 'Space Grotesk';margin:12px 0}
+.item-description{color:#aab5c8;font-size:13px;line-height:1.8}
+.item-badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.item-badge{padding:6px 10px;border:1px solid #9284e755;border-radius:999px;color:#d4ccff;font-size:10px}
+.item-details{display:grid;gap:12px;margin-top:22px}
+.detail-row{padding:13px 0;border-bottom:1px solid var(--line)}
+.detail-row b{display:block;color:#8290a5;font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.detail-row span{color:#eef1fa;font-size:13px;line-height:1.6}
+.item-state{padding:13px;border:1px solid #9284e755;border-radius:12px;background:#8275e910;color:#d4ccff;font-size:12px;line-height:1.7}
+.item-state.warning{border-color:#b78a4655;background:#b78a460d;color:#e4c995}
+.item-error{margin-top:24px;padding:22px;border:1px dashed #d58b8b55;border-radius:14px;color:#e3b2b2}
+@media(max-width:720px){.item-layout{grid-template-columns:1fr}.item-art{min-height:240px}.item-info{padding:20px}}
+</style>
+<script src="../../assets/js/fortnite-item.js?v=20261231-1" defer></script>
+</head>
+<body class="tracker-page">
+<header class="site-header"><a class="brand" href="../../index.html"><span class="brand-mark">C<span>·</span></span><span class="brand-name">COSMETIC<span>TRACKER</span></span></a><button class="language-toggle" type="button" aria-label="Switch language">RU</button></header>
+<main class="tracker-main">
+<a class="back-link" href="./">← Fortnite cosmetics</a>
+<div id="item-status" class="catalog-status"><span class="catalog-spinner"></span><span>Loading item…</span></div>
+<div id="item-content" hidden>
+<section class="item-layout">
+<div class="item-art" id="item-art"></div>
+<div class="item-info">
+<div class="tracker-kicker" id="item-kicker">FORTNITE COSMETIC</div>
+<h1 id="item-name"></h1>
+<p class="item-description" id="item-description"></p>
+<div class="item-badges" id="item-badges"></div>
+<div class="item-state" id="item-acquisition"></div>
+<div class="item-details" id="item-details"></div>
+<div class="tracker-actions"><a class="button button-primary" href="https://www.fortnite.com/item-shop" target="_blank" rel="noopener noreferrer" id="official-shop-link">Official Item Shop ↗</a><a class="button button-quiet" href="./">Back to catalogue</a></div>
+</div>
+</section>
+<p class="catalog-source">Data: <a href="https://fortnite-api.com/" target="_blank" rel="noopener noreferrer">Fortnite-API</a> (independent, unofficial provider). Item Shop price is a live snapshot, not a historical price guarantee.</p>
+<p class="catalog-source">Fortnite and related assets are trademarks and/or copyrighted works of Epic Games, Inc. Cosmetic Tracker is an independent fan project and is not affiliated with or endorsed by Epic Games.</p>
+</div>
+<div id="item-error" class="item-error" hidden></div>
+</main>
+<footer class="tracker-footer">Created by Danya within the Danya Hub ecosystem · Independent fan project</footer>
+</body></html>
