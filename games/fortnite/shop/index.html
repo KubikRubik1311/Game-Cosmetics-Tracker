@@ -1,74 +1,82 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131d">
-<meta name="description" content="Open the official Fortnite Item Shop by Epic Games. Cosmetic Tracker is an independent fan project.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131d">
+<meta name="description" content="Current Fortnite Item Shop offers in a separate independent fan-project page.">
 <link rel="canonical" href="https://kubikrubik1311.github.io/Game-Cosmetics-Tracker/games/fortnite/shop/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Cosmetic Tracker">
-<meta property="og:title" content="Official Fortnite Item Shop | Cosmetic Tracker">
-<meta property="og:description" content="Go directly to the official Fortnite Item Shop hosted by Epic Games.">
-<meta property="og:url" content="https://kubikrubik1311.github.io/Game-Cosmetics-Tracker/games/fortnite/shop/">
-<meta name="twitter:card" content="summary">
-<title>Official Fortnite Item Shop | Cosmetic Tracker</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Fortnite Item Shop | Cosmetic Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/css/styles.css">
-<link rel="stylesheet" href="../../../assets/css/game-page.css">
+<link rel="stylesheet" href="../../../assets/css/styles.css"><link rel="stylesheet" href="../../../assets/css/game-page.css"><link rel="stylesheet" href="../../../assets/css/fortnite-catalog.css?v=20261231-7">
 <style>
-.shop-panel{margin-top:30px;padding:clamp(22px,5vw,42px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#24243c,#171c29)}
-.shop-panel p{max-width:720px;color:#b1bacb;font-size:14px;line-height:1.8}
-.shop-note{margin-top:18px;color:#8290a5;font-size:12px;line-height:1.8}
-.shop-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:15px;background:#a99cff20;color:#d0c8ff;font-size:26px}
-@media(max-width:650px){.shop-panel{padding:22px}}
+.shop-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:26px 0 16px;color:#aab5c8;font-size:12px}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.shop-offer{overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:16px;background:#171c29}
+.shop-offer img{display:block;width:100%;height:190px;object-fit:contain;padding:12px;background:radial-gradient(circle at 50% 35%,#34344d,#1b2030 68%)}
+.shop-offer-body{padding:14px}
+.shop-offer h2{margin:0 0 8px;font:700 15px 'Space Grotesk';line-height:1.35}
+.shop-offer p{margin:0 0 10px;color:#9da8bc;font-size:11px;line-height:1.5}
+.shop-offer strong{color:#d4ccff;font-size:13px}
+.shop-items{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.shop-items a{display:inline-flex;padding:6px 8px;border:1px solid #9284e744;border-radius:8px;color:#cfc8ff;text-decoration:none;font-size:10px}
+.shop-state{padding:22px;border:1px dashed #9284e755;border-radius:14px;color:#aab5c8;text-align:center;line-height:1.7}
+@media(max-width:750px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-offer img{height:150px}}
+@media(max-width:460px){.shop-grid{grid-template-columns:1fr}.shop-offer img{height:190px}}
 </style>
 </head>
 <body class="tracker-page">
-<header class="site-header">
-<a class="brand" href="../../../index.html"><span class="brand-mark">C<span>·</span></span><span class="brand-name">COSMETIC<span>TRACKER</span></span></a>
-<button class="language-toggle" type="button" aria-label="Switch language">RU</button>
-</header>
+<header class="site-header"><a class="brand" href="../../../index.html"><span class="brand-mark">C<span>·</span></span><span class="brand-name">COSMETIC<span>TRACKER</span></span></a><button class="language-toggle" type="button" aria-label="Switch language">RU</button></header>
 <main class="tracker-main">
-<a class="back-link" href="../">← Fortnite tracker</a>
+<a class="back-link" href="../" data-en="← Fortnite tracker" data-ru="← Трекер Fortnite">← Fortnite tracker</a>
 <section class="tracker-hero" data-mark="SHOP">
-<div class="tracker-kicker">EPIC GAMES · OFFICIAL WEBSITE</div>
-<h1 data-en="Fortnite Item Shop" data-ru="Магазин Fortnite">Fortnite Item Shop</h1>
-<p data-en="The live Fortnite shop is hosted by Epic Games. Open the official page to see the current rotation, offers and item details." data-ru="Актуальный магазин Fortnite размещён на сайте Epic Games. Открой официальный сайт, чтобы посмотреть текущую ротацию, предложения и сведения о предметах.">The live Fortnite shop is hosted by Epic Games. Open the official page to see the current rotation, offers and item details.</p>
-<div class="tracker-actions">
-<a class="button button-primary" href="https://www.fortnite.com/item-shop" target="_blank" rel="noopener noreferrer" data-en="Open official Item Shop ↗" data-ru="Открыть официальный магазин ↗">Open official Item Shop ↗</a>
-<a class="button button-quiet" href="../" data-en="Back to tracker" data-ru="Назад к трекеру">Back to tracker</a>
-</div>
+<div class="tracker-kicker">FORTNITE · ITEM SHOP</div>
+<h1 data-en="Current Item Shop" data-ru="Текущий магазин предметов">Current Item Shop</h1>
+<p data-en="A separate page for current shop offers. Data is refreshed automatically from an independent third-party source; it is not an Epic Games service." data-ru="Отдельная страница актуальных предложений магазина. Данные автоматически обновляются из независимого стороннего источника; это не сервис Epic Games.">A separate page for current shop offers. Data is refreshed automatically from an independent third-party source; it is not an Epic Games service.</p>
+<div class="tracker-actions"><a class="button button-primary" href="https://www.fortnite.com/item-shop" target="_blank" rel="noopener noreferrer" data-en="Open official Epic shop ↗" data-ru="Открыть официальный магазин Epic ↗">Open official Epic shop ↗</a><a class="button button-quiet" href="../" data-en="Back to catalogue" data-ru="Назад в каталог">Back to catalogue</a></div>
 </section>
-<section class="shop-panel">
-<div class="shop-icon" aria-hidden="true">✦</div>
-<h2 data-en="Why does the shop open on Epic?" data-ru="Почему магазин открывается на Epic Games?">Why does the shop open on Epic?</h2>
-<p data-en="This keeps the shop information, item availability and account actions on the publisher’s own website. Cosmetic Tracker does not copy the shop, process purchases or ask for your Epic Games login." data-ru="Так информация о магазине, наличие предметов и действия с аккаунтом остаются на официальном сайте издателя. Cosmetic Tracker не копирует магазин, не проводит покупки и не запрашивает данные входа Epic Games.">This keeps the shop information, item availability and account actions on the publisher’s own website. Cosmetic Tracker does not copy the shop, process purchases or ask for your Epic Games login.</p>
-<p class="shop-note" data-en="Cosmetic Tracker is an independent fan project and is not affiliated with, sponsored by or endorsed by Epic Games. Fortnite and related assets are trademarks and/or copyrighted works of Epic Games, Inc." data-ru="Cosmetic Tracker — независимый фанатский проект, не связанный с Epic Games и не одобренный компанией. Fortnite и связанные материалы являются товарными знаками и/или объектами авторского права Epic Games, Inc.">Cosmetic Tracker is an independent fan project and is not affiliated with, sponsored by or endorsed by Epic Games. Fortnite and related assets are trademarks and/or copyrighted works of Epic Games, Inc.</p>
-</section>
+<div class="shop-toolbar"><span id="shop-updated">Loading shop snapshot…</span><strong id="shop-count">—</strong></div>
+<div id="shop-state" class="shop-state">Loading current offers…</div>
+<div id="shop-grid" class="shop-grid"></div>
+<p class="catalog-source" data-en="Shop data source: Fortnite-API, an independent unofficial provider. Prices and availability can change; confirm them on Epic's official website." data-ru="Источник данных магазина: Fortnite-API, независимый неофициальный сервис. Цены и наличие могут измениться — проверяй их на официальном сайте Epic.">Shop data source: Fortnite-API, an independent unofficial provider. Prices and availability can change; confirm them on Epic's official website.</p>
+<p class="catalog-source">Fortnite and related assets are trademarks and/or copyrighted works of Epic Games, Inc. Cosmetic Tracker is an independent fan project and is not affiliated with or endorsed by Epic Games.</p>
 </main>
 <footer class="tracker-footer">Created by Danya within the Danya Hub ecosystem · Independent fan project</footer>
 <script>
-(function(){
-const button=document.querySelector(".language-toggle");
+(()=>{
+const $=s=>document.querySelector(s),grid=$("#shop-grid"),state=$("#shop-state"),button=$(".language-toggle");
 let lang="en";
-try{const saved=localStorage.getItem("cosmetic-tracker-language");if(saved==="ru"||saved==="en")lang=saved;}catch(e){}
-function render(){
-document.documentElement.lang=lang;
-document.querySelectorAll("[data-en][data-ru]").forEach(el=>{el.textContent=el.dataset[lang];});
-button.textContent=lang==="en"?"RU":"EN";
-button.setAttribute("aria-label",lang==="en"?"Switch language to Russian":"Переключить язык на английский");
-document.title=lang==="ru"?"Официальный магазин Fortnite | Cosmetic Tracker":"Official Fortnite Item Shop | Cosmetic Tracker";
+try{const saved=localStorage.getItem("cosmetic-tracker-language");if(saved==="ru"||saved==="en")lang=saved}catch(e){}
+const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const typeOf=x=>String(x?.type?.value||x?.type?.backendValue||x?.type||"").toLowerCase().replace(/[^a-z]/g,"");
+const imageOf=x=>x?.images?.featured||x?.images?.icon||x?.images?.smallIcon||"";
+const blocked=new Set(["pickaxe","wrap"]);
+function setLanguage(next){
+lang=next;document.documentElement.lang=lang;button.textContent=lang==="en"?"RU":"EN";
+document.querySelectorAll("[data-en][data-ru]").forEach(el=>el.textContent=el.dataset[lang]);
+try{localStorage.setItem("cosmetic-tracker-language",lang)}catch(e){}
 }
-button.addEventListener("click",function(){
-lang=lang==="en"?"ru":"en";
-try{localStorage.setItem("cosmetic-tracker-language",lang);}catch(e){}
-render();
-});
-render();
+button.addEventListener("click",()=>setLanguage(lang==="en"?"ru":"en"));setLanguage(lang);
+async function load(){
+try{
+const response=await fetch("../../../data/fortnite-shop.json",{cache:"no-store"});
+if(!response.ok)throw Error("Shop snapshot "+response.status);
+const payload=await response.json(),data=payload.data||{},entries=data.entries||[];
+const offers=entries.map(entry=>{
+const products=[...(entry.brItems||[]),...(entry.tracks||[]),...(entry.instruments||[]),...(entry.cars||[])].filter(x=>x?.id&&!blocked.has(typeOf(x)));
+if(!products.length)return null;
+const name=entry.bundle?.name||entry.devName||entry.offerTag?.text||products[0]?.name||(lang==="ru"?"Предложение магазина":"Shop offer");
+const price=entry.finalPrice??entry.price??entry.prices?.finalPrice;
+const image=entry.newDisplayAsset?.renderImages?.[0]?.image||entry.bundle?.image||products.map(imageOf).find(Boolean)||"";
+return {name,price,image,products};
+}).filter(Boolean);
+grid.innerHTML=offers.map((offer,i)=>'<article class="shop-offer">'+(offer.image?'<img src="'+safe(offer.image)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'')+'<div class="shop-offer-body"><h2>'+safe(offer.name)+'</h2><p>'+safe(offer.products.map(x=>x.name).filter(Boolean).join(" · "))+'</p><strong>'+(offer.price!==undefined&&offer.price!==null?Number(offer.price).toLocaleString(lang==="ru"?"ru-RU":"en-US")+' V-Bucks':(lang==="ru"?"Цена не указана":"Price not provided"))+'</strong><div class="shop-items">'+offer.products.map(x=>'<a href="../item.html?id='+encodeURIComponent(x.id)+'">'+safe(x.name||"Item")+'</a>').join("")+'</div></div></article>').join("");
+$("#shop-count").textContent=offers.length+" "+(lang==="ru"?"предложений":"offers");
+$("#shop-updated").textContent=(lang==="ru"?"Обновление данных: ":"Snapshot date: ")+(data.date||payload.lastUpdated||"—");
+state.hidden=offers.length>0;
+if(!offers.length)state.textContent=lang==="ru"?"Сейчас нет доступных предложений в сохранённых данных.":"No offers are available in the saved snapshot.";
+}catch(e){state.hidden=false;state.textContent=lang==="ru"?"Не удалось загрузить сохранённый магазин. Попробуй позже.":"Could not load the saved shop snapshot. Try again later.";}
+}
+load();
 })();
 </script>
-</body>
-</html>
+</body></html>
