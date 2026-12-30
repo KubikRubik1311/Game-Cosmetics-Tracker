@@ -20,7 +20,7 @@
       searchPlaceholder:"Search cosmetics...",typeLabel:"Type",allTypes:"All types",rarityLabel:"Rarity",allRarities:"All rarities",
       loading:"Loading the catalogue…",loadMore:"Load more",sourceLabel:"Data source:",
       sourceNotice:"Independent, unofficial data service. Fortnite and its assets belong to Epic Games. Cosmetic Tracker is not affiliated with or endorsed by Epic Games.",
-      feedback:"Suggest a correction or feature",empty:"No cosmetics match these filters.",failed:"The catalogue could not be loaded. The data service may be temporarily unavailable.",
+      feedback:"Suggest a correction or feature",empty:"No cosmetics match these filters.",failed:"The catalogue could not be loaded. The data service may be temporarily unavailable. Check your connection and try again.",
       retry:"Try again",results:"items",unknown:"Unclassified",nameMissing:"Unnamed cosmetic",typeNames:{outfit:"Outfit",backpack:"Back bling",pickaxe:"Pickaxe",emote:"Emote",glider:"Glider",wrap:"Wrap",contrail:"Contrail",loadingscreen:"Loading screen",music:"Music",spray:"Spray",toy:"Toy",emoji:"Emoji",banner:"Banner"}
     },
     ru: {
@@ -29,7 +29,7 @@
       searchPlaceholder:"Поиск косметики...",typeLabel:"Тип",allTypes:"Все типы",rarityLabel:"Редкость",allRarities:"Все редкости",
       loading:"Загружаем каталог…",loadMore:"Загрузить ещё",sourceLabel:"Источник данных:",
       sourceNotice:"Независимый неофициальный сервис данных. Fortnite и игровые материалы принадлежат Epic Games. Cosmetic Tracker не связан с Epic Games и не одобрен компанией.",
-      feedback:"Предложить исправление или функцию",empty:"По этим фильтрам ничего не найдено.",failed:"Не удалось загрузить каталог. Возможно, сервис данных временно недоступен.",
+      feedback:"Предложить исправление или функцию",empty:"По этим фильтрам ничего не найдено.",failed:"Каталог не загрузился. Сервис данных может быть временно недоступен. Проверь подключение и попробуй снова.",
       retry:"Повторить",results:"предметов",unknown:"Не указано",nameMissing:"Без названия",typeNames:{outfit:"Облик",backpack:"Украшение на спину",pickaxe:"Кирка",emote:"Эмоция",glider:"Дельтаплан",wrap:"Обёртка",contrail:"След",loadingscreen:"Экран загрузки",music:"Музыка",spray:"Граффити",toy:"Игрушка",emoji:"Эмодзи",banner:"Знамя"}
     }
   };
@@ -89,7 +89,11 @@
     status.hidden=false;status.classList.remove("catalog-error");
     status.innerHTML='<span class="catalog-spinner"></span><span>'+safe(text[language].loading)+'</span>';
     try{
-      const response=await fetch(apiBase+"?language="+encodeURIComponent(language),{headers:{Accept:"application/json"}});
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),15000);
+      let response;
+      try{response=await fetch(apiBase+"?language="+encodeURIComponent(language),{headers:{Accept:"application/json"},signal:controller.signal});}
+      finally{clearTimeout(timeout);}
       if(!response.ok)throw new Error("HTTP "+response.status);
       const payload=await response.json();
       if(token!==requestToken)return;
