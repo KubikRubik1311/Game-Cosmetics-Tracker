@@ -35,6 +35,7 @@ def main():
         raise ValueError("'items' must be an array")
 
     seen, link_checks = set(), []
+    max_links_per_run = 100
     for item in items:
         if not isinstance(item, dict):
             raise ValueError("Every item must be an object")
@@ -55,7 +56,7 @@ def main():
         if item.get("status", "verified") == "verified":
             for field in ("sourceUrl", "imageUrl", "videoUrl"):
                 value = item.get(field, "")
-                if value:
+                if value and len(link_checks) < max_links_per_run:
                     link_checks.append({
                         "id": item_id, "field": field, "url": value,
                         "result": check_url(value)
@@ -69,6 +70,7 @@ def main():
         "itemsVerified": sum(1 for item in items if item.get("status", "verified") == "verified"),
         "itemsPending": sum(1 for item in items if item.get("status") == "pending"),
         "linksChecked": len(link_checks),
+        "linkCheckLimit": max_links_per_run,
         "linkChecks": link_checks,
         "result": "ok"
     }
