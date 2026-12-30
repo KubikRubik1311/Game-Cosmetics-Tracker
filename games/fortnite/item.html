@@ -26,9 +26,10 @@
 .item-state{padding:13px;border:1px solid #9284e755;border-radius:12px;background:#8275e910;color:#d4ccff;font-size:12px;line-height:1.7}
 .item-state.warning{border-color:#b78a4655;background:#b78a460d;color:#e4c995}
 .item-error{margin-top:24px;padding:22px;border:1px dashed #d58b8b55;border-radius:14px;color:#e3b2b2}
+.item-extra{margin-top:34px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#171c29}.item-extra h2{margin:0 0 8px;font:700 22px "Space Grotesk"}.item-extra>p{color:#9da8bc;font-size:12px;line-height:1.6}.variant-list,.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;margin-top:14px}.variant-card{padding:12px;border:1px solid var(--line);border-radius:12px}.variant-card h3{margin:0 0 10px;font-size:12px}.variant-options{display:flex;flex-wrap:wrap;gap:8px}.variant-option{display:grid;justify-items:center;gap:5px;width:74px;color:#cbd2e0;font-size:10px;text-align:center}.variant-option img{width:64px;height:64px;object-fit:contain;border-radius:9px;background:#252b3b}.related-item{display:flex;flex-direction:column;gap:7px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:11px;color:#e8ebf4;text-decoration:none;font-size:10px}.related-item img,.related-placeholder{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#252b3b}.related-placeholder{display:grid;place-items:center;color:#a99cff;font-size:28px}.related-item span:last-child{line-height:1.4}
 @media(max-width:720px){.item-layout{grid-template-columns:1fr}.item-art{min-height:240px}.item-info{padding:20px}}
 </style>
-<script src="../../assets/js/fortnite-item.js?v=20261231-1" defer></script>
+<script src="../../assets/js/fortnite-item.js?v=20261231-2" defer></script>
 </head>
 <body class="tracker-page">
 <header class="site-header"><a class="brand" href="../../index.html"><span class="brand-mark">C<span>·</span></span><span class="brand-name">COSMETIC<span>TRACKER</span></span></a><button class="language-toggle" type="button" aria-label="Switch language">RU</button></header>
@@ -48,6 +49,9 @@
 <div class="tracker-actions"><a class="button button-primary" href="https://www.fortnite.com/item-shop" target="_blank" rel="noopener noreferrer" id="official-shop-link">Official Item Shop ↗</a><a class="button button-quiet" href="./">Back to catalogue</a></div>
 </div>
 </section>
+<section class="item-extra" id="item-variants-section" hidden><h2>Styles</h2><div class="variant-list" id="item-variants"></div></section>
+<section class="item-extra" id="item-offer-section" hidden><h2 id="offer-items-title">Included in this shop offer</h2><div class="related-grid" id="item-offer-items"></div></section>
+<section class="item-extra" id="item-related-section" hidden><h2 id="related-set-title">More cosmetics from this set</h2><div class="related-grid" id="item-related"></div></section>
 <p class="catalog-source">Data: <a href="https://fortnite-api.com/" target="_blank" rel="noopener noreferrer">Fortnite-API</a> (independent, unofficial provider). Item Shop price is a live snapshot, not a historical price guarantee.</p>
 <p class="catalog-source">Fortnite and related assets are trademarks and/or copyrighted works of Epic Games, Inc. Cosmetic Tracker is an independent fan project and is not affiliated with or endorsed by Epic Games.</p>
 </div>
