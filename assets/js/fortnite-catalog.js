@@ -1,116 +1,94 @@
 (() => {
-  const grid=document.querySelector("#cosmetic-grid");
-  if(!grid)return;
-  const search=document.querySelector("#cosmetic-search");
-  const typeSelect=document.querySelector("#cosmetic-type");
-  const raritySelect=document.querySelector("#cosmetic-rarity");
-  const seriesSelect=document.querySelector("#cosmetic-series");
-  const obtainSelect=document.querySelector("#cosmetic-obtain");
-  const priceSelect=document.querySelector("#cosmetic-price");
-  const count=document.querySelector("#catalog-count");
-  const status=document.querySelector("#catalog-status");
-  const loadMore=document.querySelector("#load-more");
-  const pageSize=48;
-  let items=[],shopMap=new Map(),visibleLimit=pageSize;
-  let language=document.documentElement.lang==="ru"?"ru":"en";
-  let requestToken=0;
-  const API="https://fortnite-api.com/v2/cosmetics/br";
-  const SHOP="https://fortnite-api.com/v2/shop";
-  const blockedTypes=new Set(["pickaxe","wrap"]);
-  const text={
-    en:{shopKicker:"EPIC GAMES · OFFICIAL",shopTitle:"Fortnite Item Shop",shopIntro:"Open the live Fortnite shop directly on the official Epic Games website. View current offers, item details and prices there.",shopOpenPage:"Open shop page",shopOfficial:"Official Epic Games shop ↗",catalogKicker:"LIVE COMMUNITY CATALOGUE",catalogTitle:"Fortnite cosmetics",catalogIntro:"Open an individual item page for details, current shop price and verified acquisition information.",searchPlaceholder:"Search by name or ID...",typeLabel:"Type",allTypes:"All types",rarityLabel:"Rarity",allRarities:"All rarities",seriesLabel:"Series",allSeries:"All series",obtainLabel:"Availability",allObtain:"All availability",inShop:"In current shop",notInShop:"Not in current shop",priceLabel:"Price",allPrices:"Any price",hasPrice:"Price available",noPrice:"No current price",loading:"Loading cosmetics and current shop…",loadMore:"Load more",empty:"No cosmetics were returned by the provider.",noMatches:"No cosmetics match these filters.",failed:"The cosmetics provider could not be reached. Check your connection and try again.",retry:"Try again",results:"items",unknown:"Unknown",nameMissing:"Unnamed cosmetic",inShopPrice:"Current shop",noCurrentPrice:"No current shop price",bundlePrice:"Bundle price",individualPrice:"Item price",shopNow:"Available in Item Shop now",notAvailable:"Not listed in the current Item Shop",methodUnknown:"Original acquisition method is not confirmed",introduced:"First introduced",openDetails:"View item page →",sourceLabel:"Data source:",sourceNotice:"Fortnite-API is an independent, unofficial data provider, not an Epic Games API. Prices reflect the current shop snapshot only.",feedback:"Suggest a correction or feature",typeNames:{outfit:"Outfit",backpack:"Back bling",emote:"Emote",glider:"Glider",contrail:"Contrail",loadingscreen:"Loading screen",music:"Music",spray:"Spray",toy:"Toy",emoji:"Emoji",banner:"Banner",shoe:"Shoes",pet:"Pet",sidekick:"Sidekick",instrument:"Instrument",car:"Car",vehicle:"Vehicle",mic:"Microphone",guitar:"Guitar",bass:"Bass",drums:"Drums"}},
-    ru:{shopKicker:"EPIC GAMES · ОФИЦИАЛЬНО",shopTitle:"Магазин Fortnite",shopIntro:"Открой актуальный магазин Fortnite прямо на официальном сайте Epic Games. Там доступны текущие предложения, сведения о предметах и цены.",shopOpenPage:"Страница магазина",shopOfficial:"Официальный магазин Epic Games ↗",catalogKicker:"ЖИВОЙ КАТАЛОГ СООБЩЕСТВА",catalogTitle:"Косметика Fortnite",catalogIntro:"Открывай отдельные страницы предметов: характеристики, актуальная цена и подтверждённый способ получения.",searchPlaceholder:"Поиск по названию или ID...",typeLabel:"Тип",allTypes:"Все типы",rarityLabel:"Редкость",allRarities:"Все редкости",seriesLabel:"Серия",allSeries:"Все серии",obtainLabel:"Наличие",allObtain:"Любое наличие",inShop:"В текущем магазине",notInShop:"Сейчас не в магазине",priceLabel:"Цена",allPrices:"Любая цена",hasPrice:"Цена указана",noPrice:"Нет текущей цены",loading:"Загружаем косметику и текущий магазин…",loadMore:"Загрузить ещё",empty:"Источник не вернул предметы.",noMatches:"По этим фильтрам ничего не найдено.",failed:"Не удалось связаться с источником каталога. Проверь подключение и попробуй ещё раз.",retry:"Повторить",results:"предметов",unknown:"Неизвестно",nameMissing:"Без названия",inShopPrice:"Текущий магазин",noCurrentPrice:"Сейчас цены в магазине нет",bundlePrice:"Цена набора",individualPrice:"Цена предмета",shopNow:"Сейчас доступен в магазине",notAvailable:"Сейчас не представлен в магазине",methodUnknown:"Первоначальный способ получения не подтверждён",introduced:"Впервые добавлен",openDetails:"Открыть страницу предмета →",sourceLabel:"Источник данных:",sourceNotice:"Fortnite-API — независимый неофициальный источник, не API Epic Games. Цены показывают только текущий срез магазина.",feedback:"Предложить исправление или функцию",typeNames:{outfit:"Облик",backpack:"Украшение на спину",emote:"Эмоция",glider:"Дельтаплан",contrail:"След",loadingscreen:"Экран загрузки",music:"Музыка",spray:"Граффити",toy:"Игрушка",emoji:"Эмодзи",banner:"Знамя",shoe:"Обувь",pet:"Питомец",sidekick:"Компаньон",instrument:"Инструмент",car:"Машина",vehicle:"Транспорт",mic:"Микрофон",guitar:"Гитара",bass:"Бас-гитара",drums:"Барабаны"}}
+  const grid=document.querySelector("#cosmetic-grid"); if(!grid)return;
+  const $=s=>document.querySelector(s);
+  const search=$("#cosmetic-search"),type=$("#cosmetic-type"),rarity=$("#cosmetic-rarity"),series=$("#cosmetic-series"),obtain=$("#cosmetic-obtain"),price=$("#cosmetic-price"),count=$("#catalog-count"),status=$("#catalog-status"),more=$("#load-more");
+  const setsGrid=$("#cosmetic-sets"),bundlesGrid=$("#cosmetic-bundles"),setsWrap=$("#sets-section"),bundlesWrap=$("#bundles-section");
+  const pageSize=48,blocked=new Set(["pickaxe","wrap"]); let items=[],shopMap=new Map(),bundles=[],limit=pageSize,lang="en",token=0;
+  const api="https://fortnite-api.com/v2/cosmetics/br",shopApi="https://fortnite-api.com/v2/shop";
+  const words={
+   en:{loading:"Loading the full catalogue and current offers…",failed:"The catalogue source is temporarily unavailable.",retry:"Try again",empty:"No items match these filters.",results:"items",more:"Load more",search:"Search by name or ID…",types:"All types",rarities:"All rarities",series:"All series",sets:"All sets",availability:"Any availability",price:"Any price",shop:"In current shop",notShop:"Not in current shop",hasPrice:"Price available",noPrice:"No current price",newest:"Newest additions",setTitle:"Cosmetic sets",setIntro:"Sets are grouped from the set information supplied with each cosmetic.",bundleTitle:"Current shop bundles",bundleIntro:"Bundles currently listed in the Item Shop, with their displayed offer price.",noBundles:"No current bundles were returned.",bundle:"Bundle",itemPrice:"Current offer",noPriceText:"Price not provided",details:"View item →",added:"Added",source:"Fortnite-API is an independent, unofficial data provider, not an Epic Games API. Prices reflect the current shop snapshot only.",typesMap:{outfit:"Outfit",backpack:"Back bling",emote:"Emote",glider:"Glider",contrail:"Contrail",loadingscreen:"Loading screen",music:"Music",spray:"Spray",toy:"Toy",emoji:"Emoji",banner:"Banner",shoe:"Shoes",pet:"Pet",sidekick:"Sidekick",instrument:"Instrument",car:"Car",vehicle:"Vehicle"}},
+   ru:{loading:"Загружаем полный каталог и актуальные предложения…",failed:"Источник каталога временно недоступен.",retry:"Повторить",empty:"По этим фильтрам ничего не найдено.",results:"предметов",more:"Загрузить ещё",search:"Поиск по названию или ID…",types:"Все типы",rarities:"Все редкости",series:"Все серии",sets:"Все наборы",availability:"Любое наличие",price:"Любая цена",shop:"В текущем магазине",notShop:"Сейчас не в магазине",hasPrice:"Цена указана",noPrice:"Нет текущей цены",newest:"Сначала новые",setTitle:"Комплекты косметики",setIntro:"Предметы сгруппированы по названию набора из игровых данных.",bundleTitle:"Наборы в магазине сейчас",bundleIntro:"Наборы, которые сейчас выставлены в магазине, с указанной ценой предложения.",noBundles:"Источник не вернул текущие наборы.",bundle:"Набор",itemPrice:"Текущая цена",noPriceText:"Цена не указана",details:"Открыть предмет →",added:"Добавлен",source:"Fortnite-API — независимый неофициальный источник, не API Epic Games. Цены показывают только текущий срез магазина.",typesMap:{outfit:"Облик",backpack:"Украшение на спину",emote:"Эмоция",glider:"Дельтаплан",contrail:"След",loadingscreen:"Экран загрузки",music:"Музыка",spray:"Граффити",toy:"Игрушка",emoji:"Эмодзи",banner:"Знамя",shoe:"Обувь",pet:"Питомец",sidekick:"Компаньон",instrument:"Инструмент",car:"Машина",vehicle:"Транспорт"}}
   };
   const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const typeOf=x=>String(x.type?.value||x.type?.backendValue||x.type||"other").toLowerCase().replace(/[^a-z]/g,"");
-  const rarityOf=x=>String(x.rarity?.value||x.rarity?.backendValue||x.rarity||"unknown").toLowerCase().replace(/[^a-z]/g,"");
-  const imageOf=x=>x.images?.featured||x.images?.icon||x.images?.smallIcon||x.images?.other||"";
-  const labelOf=x=>x.type?.displayValue||x.type?.value||x.type||"Other";
-  const rarityLabel=x=>x.rarity?.displayValue||x.rarity?.value||x.rarity||"Unknown";
-  const seriesOf=x=>x.series?.value||x.series?.name||"";
-  const shopInfo=x=>shopMap.get(x.id)||null;
-  const money=n=>Number.isFinite(Number(n))?Number(n).toLocaleString():"";
-  function translations(){
-    const t=text[language];
-    document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k];});
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const k=el.dataset.i18nPlaceholder;if(t[k])el.placeholder=t[k];});
-    const options=[[typeSelect,t.allTypes],[raritySelect,t.allRarities],[seriesSelect,t.allSeries],[obtainSelect,t.allObtain],[priceSelect,t.allPrices]];
-    options.forEach(([select,label])=>{if(select.options.length)select.options[0].textContent=label;});
-    loadMore.textContent=t.loadMore;
+  const typeOf=x=>String(x?.type?.value||x?.type?.backendValue||x?.type||"other").toLowerCase().replace(/[^a-z]/g,"");
+  const rarityOf=x=>String(x?.rarity?.value||x?.rarity?.backendValue||x?.rarity||"unknown").toLowerCase().replace(/[^a-z]/g,"");
+  const setOf=x=>x?.set?.value||x?.set?.name||"";
+  const seriesOf=x=>x?.series?.value||x?.series?.name||"";
+  const addedOf=x=>{const v=x?.added; if(!v)return 0; const n=typeof v==="number"?(v<1e12?v*1000:v):Date.parse(v);return Number.isFinite(n)?n:0;};
+  const imageOf=x=>x?.images?.featured||x?.images?.icon||x?.images?.smallIcon||"";
+  const money=n=>Number.isFinite(Number(n))?Number(n).toLocaleString(lang==="ru"?"ru-RU":"en-US"):"";
+  const label=x=>x?.displayValue||x?.value||x||"";
+  function translate(){
+    const t=words[lang]; document.documentElement.lang=lang;
+    $("#cosmetic-search").placeholder=t.search;
+    $("#catalog-title").textContent=lang==="ru"?"Косметика Fortnite":"Fortnite cosmetics";
+    $("#sets-title").textContent=t.setTitle;$("#sets-intro").textContent=t.setIntro;
+    $("#bundles-title").textContent=t.bundleTitle;$("#bundles-intro").textContent=t.bundleIntro;
+    $("#catalog-source-note").textContent=t.source;
+    const setFirst=(el,s)=>{if(el?.options.length)el.options[0].textContent=s;};
+    setFirst(type,t.types);setFirst(rarity,t.rarities);setFirst(series,t.series);setFirst($("#cosmetic-set"),t.sets);setFirst(obtain,t.availability);setFirst(price,t.price);
+    more.textContent=t.more;
+    $("#cosmetic-type-label").textContent=lang==="ru"?"Тип":"Type";
+    $("#cosmetic-rarity-label").textContent=lang==="ru"?"Редкость":"Rarity";
+    $("#cosmetic-series-label").textContent=lang==="ru"?"Серия":"Series";
+    $("#cosmetic-set-label").textContent=lang==="ru"?"Набор":"Set";
+    $("#cosmetic-obtain-label").textContent=lang==="ru"?"Наличие":"Availability";
+    $("#cosmetic-price-label").textContent=lang==="ru"?"Цена":"Price";
+    if(obtain.options.length>2){obtain.options[1].textContent=t.shop;obtain.options[2].textContent=t.notShop;}
+    if(price.options.length>2){price.options[1].textContent=t.hasPrice;price.options[2].textContent=t.noPrice;}
+    document.querySelectorAll(".language-toggle").forEach(b=>b.textContent=lang==="ru"?"EN":"RU");
+  }
+  function populate(el,vals,first){const old=el.value,uniq=[...new Set(vals.filter(Boolean))].sort((a,b)=>a.localeCompare(b,lang));el.innerHTML='<option value="all">'+safe(first)+'</option>'+uniq.map(v=>'<option value="'+safe(v)+'">'+safe(v)+'</option>').join("");if(uniq.includes(old))el.value=old;}
+  function buildShop(data){
+    shopMap=new Map();bundles=[];
+    for(const entry of data?.entries||[]){
+      const products=[...(entry.brItems||[]),...(entry.tracks||[]),...(entry.instruments||[]),...(entry.cars||[])];
+      const offerPrice=entry.finalPrice??entry.price??entry.prices?.finalPrice??null;
+      const isBundle=!!(entry.bundle?.name||entry.bundle===true||products.length>1);
+      if(isBundle&&products.some(p=>!blocked.has(typeOf(p))))bundles.push({name:entry.bundle?.name||entry.devName||entry.offerTag?.text||words[lang].bundle,price:offerPrice,image:entry.newDisplayAsset?.renderImages?.[0]?.image||entry.bundle?.image||products.find(p=>!blocked.has(typeOf(p)))?.images?.featured||"",items:products.filter(p=>p?.id&&!blocked.has(typeOf(p)))});
+      for(const p of products){if(!p?.id||blocked.has(typeOf(p)))continue;if(!shopMap.has(p.id))shopMap.set(p.id,{price:offerPrice,bundle:isBundle,bundleName:entry.bundle?.name||"",date:data.date||null});}
+    }
+  }
+  function renderSets(){
+    const t=words[lang],groups=new Map();
+    items.forEach(x=>{const name=setOf(x);if(name){if(!groups.has(name))groups.set(name,[]);groups.get(name).push(x);}});
+    const list=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],lang));
+    setsGrid.innerHTML=list.map(([name,arr])=>'<button class="set-card" type="button" data-set="'+safe(name)+'"><span class="set-card-name">'+safe(name)+'</span><span class="set-card-count">'+arr.length+' '+t.results+'</span></button>').join("");
+    setsWrap.hidden=!list.length;
+    setsGrid.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>{const sel=$("#cosmetic-set");sel.value=b.dataset.set;limit=pageSize;render();$("#catalog-title").scrollIntoView({behavior:"smooth",block:"start"});}));
+  }
+  function renderBundles(){
+    const t=words[lang];
+    bundlesGrid.innerHTML=bundles.map(b=>'<article class="bundle-card">'+(b.image?'<img src="'+safe(b.image)+'" alt="" loading="lazy">':'<div class="bundle-placeholder">✦</div>')+'<div class="bundle-info"><h3>'+safe(b.name)+'</h3><p>'+safe(b.items.map(x=>x.name).filter(Boolean).join(" · "))+'</p><strong>'+(b.price!==null&&b.price!==undefined?money(b.price)+" V-Bucks":t.noPriceText)+'</strong></div></article>').join("");
+    bundlesWrap.hidden=!bundles.length;
   }
   function filtered(){
-    const q=(search.value||"").trim().toLocaleLowerCase(language);
-    return items.filter(x=>{
-      const s=shopInfo(x),series=seriesOf(x);
-      const hay=[x.name,x.id,x.description,series,x.set?.value].join(" ").toLocaleLowerCase(language);
-      return (!q||hay.includes(q))&&(typeSelect.value==="all"||typeOf(x)===typeSelect.value)&&(raritySelect.value==="all"||rarityOf(x)===raritySelect.value)&&(seriesSelect.value==="all"||series===seriesSelect.value)&&(obtainSelect.value==="all"||(obtainSelect.value==="shop"?!!s:!s))&&(priceSelect.value==="all"||(priceSelect.value==="yes"?!!s:!s));
+    const t=words[lang],q=(search.value||"").trim().toLocaleLowerCase(lang),set=$("#cosmetic-set").value;
+    return items.filter(x=>{const s=shopMap.get(x.id),hay=[x.name,x.id,x.description,setOf(x),seriesOf(x)].join(" ").toLocaleLowerCase(lang);
+      return (!q||hay.includes(q))&&(type.value==="all"||typeOf(x)===type.value)&&(rarity.value==="all"||rarityOf(x)===rarity.value)&&(series.value==="all"||seriesOf(x)===series.value)&&(set==="all"||setOf(x)===set)&&(obtain.value==="all"||(obtain.value==="shop"?!!s:!s))&&(price.value==="all"||(price.value==="yes"?s?.price!==null&&s?.price!==undefined:s?.price===null||s?.price===undefined));
     });
   }
   function render(){
-    const t=text[language],found=filtered(),shown=found.slice(0,visibleLimit);
-    count.textContent=found.length.toLocaleString()+" "+t.results;
-    grid.innerHTML=shown.map(x=>{
-      const image=imageOf(x),art=image?'<img src="'+safe(image)+'" alt="'+safe(x.name||t.nameMissing)+'" loading="lazy" referrerpolicy="no-referrer">':'<span class="cosmetic-placeholder">✦</span>';
-      const series=seriesOf(x),s=shopInfo(x),price=s?(s.bundle? t.bundlePrice:t.individualPrice)+": "+money(s.finalPrice)+" V-Bucks":t.noCurrentPrice;
-      return '<a class="cosmetic-card" href="item.html?id='+encodeURIComponent(x.id)+'" aria-label="'+safe(t.openDetails+' '+x.name)+'"><div class="cosmetic-art rarity-'+safe(rarityOf(x))+'">'+art+'</div><div class="cosmetic-card-info"><h3>'+safe(x.name||t.nameMissing)+'</h3><div class="cosmetic-meta"><span>'+safe(t.typeNames[typeOf(x)]||labelOf(x))+'</span><span class="rarity-label">'+safe(rarityLabel(x))+'</span></div>'+(series?'<p>'+safe(series)+'</p>':"")+'<p class="cosmetic-price">'+safe(price)+'</p><span class="cosmetic-open">'+safe(t.openDetails)+'</span></div></a>';
+    const t=words[lang],found=filtered(),shown=found.slice(0,limit);count.textContent=found.length.toLocaleString()+" "+t.results;
+    grid.innerHTML=shown.map(x=>{const img=imageOf(x),s=shopMap.get(x.id),added=addedOf(x),set=setOf(x),priceText=s?(s.bundle?t.bundle+": ":t.itemPrice+": ")+(s.price!==null&&s.price!==undefined?money(s.price)+" V-Bucks":t.noPriceText):t.noPrice;
+      return '<a class="cosmetic-card" href="item.html?id='+encodeURIComponent(x.id)+'"><div class="cosmetic-art rarity-'+safe(rarityOf(x))+'">'+(img?'<img src="'+safe(img)+'" alt="'+safe(x.name)+'" loading="lazy" referrerpolicy="no-referrer">':'<span>✦</span>')+'</div><div class="cosmetic-card-info"><h3>'+safe(x.name)+'</h3><div class="cosmetic-meta"><span>'+safe(t.typesMap[typeOf(x)]||label(x.type))+'</span><span class="rarity-label">'+safe(label(x.rarity))+'</span></div>'+(set?'<p class="cosmetic-set-name">'+safe(set)+'</p>':'')+'<p class="cosmetic-price">'+safe(priceText)+'</p>'+(added?'<p class="cosmetic-added">'+safe(t.added)+': '+new Date(added).toLocaleDateString(lang==="ru"?"ru-RU":"en-US")+'</p>':'')+'<span class="cosmetic-open">'+safe(t.details)+'</span></div></a>';
     }).join("");
-    status.hidden=found.length>0;
-    status.classList.remove("catalog-error");
-    if(!found.length)status.textContent=items.length?t.noMatches:t.empty;
-    loadMore.hidden=found.length<=visibleLimit;
-  }
-  function populate(select,values,firstLabel){
-    const old=select.value,unique=[...new Set(values.filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),language));
-    select.innerHTML='<option value="all">'+safe(firstLabel)+'</option>'+unique.map(v=>'<option value="'+safe(v)+'">'+safe(v)+'</option>').join("");
-    if(unique.includes(old))select.value=old;
-  }
-  function filters(){
-    const t=text[language];
-    populate(typeSelect,items.map(typeOf),t.allTypes);
-    populate(raritySelect,items.map(rarityOf),t.allRarities);
-    populate(seriesSelect,items.map(seriesOf),t.allSeries);
-    translations();
-  }
-  function buildShopMap(data){
-    shopMap=new Map();
-    for(const entry of data?.entries||[]){
-      const products=entry.brItems||[];
-      for(const product of products){
-        if(!product?.id||blockedTypes.has(typeOf(product)))continue;
-        if(!shopMap.has(product.id))shopMap.set(product.id,{finalPrice:entry.finalPrice,regularPrice:entry.regularPrice,bundle:products.length>1||!!entry.bundle?.name,bundleName:entry.bundle?.name||"",date:data.date||null});
-      }
-    }
+    status.hidden=found.length>0;status.classList.remove("catalog-error");if(!found.length)status.textContent=t.empty;more.hidden=found.length<=limit;
   }
   async function load(){
-    const token=++requestToken;items=[];shopMap=new Map();visibleLimit=pageSize;grid.innerHTML="";
-    status.hidden=false;status.classList.remove("catalog-error");status.innerHTML='<span class="catalog-spinner"></span><span>'+safe(text[language].loading)+'</span>';
-    count.textContent="—";
+    const id=++token;items=[];shopMap=new Map();bundles=[];limit=pageSize;grid.innerHTML="";status.hidden=false;status.classList.remove("catalog-error");status.textContent=words[lang].loading;count.textContent="—";
     try{
-      const [cosmeticsResponse,shopResponse]=await Promise.all([
-        fetch(API+"?language="+(language==="ru"?"ru":"en"),{headers:{Accept:"application/json"},cache:"no-store"}),
-        fetch(SHOP+"?language="+(language==="ru"?"ru":"en"),{headers:{Accept:"application/json"},cache:"no-store"})
-      ]);
-      if(!cosmeticsResponse.ok)throw new Error("Cosmetics HTTP "+cosmeticsResponse.status);
-      const payload=await cosmeticsResponse.json();
-      const shopPayload=shopResponse.ok?await shopResponse.json():null;
-      if(token!==requestToken)return;
-      if(payload.status!==200||!Array.isArray(payload.data))throw new Error("Unexpected cosmetics response");
-      if(shopPayload?.status===200)buildShopMap(shopPayload.data);
-      items=payload.data.filter(x=>x&&x.id&&x.name&&x.type&&x.rarity&&!blockedTypes.has(typeOf(x)));
-      filters();render();
-    }catch(error){
-      if(token!==requestToken)return;
-      status.hidden=false;status.classList.add("catalog-error");
-      status.innerHTML='<span>'+safe(text[language].failed)+'</span> <button type="button" class="catalog-retry">'+safe(text[language].retry)+'</button>';
-      status.querySelector("button")?.addEventListener("click",load);
-      count.textContent="—";
-    }
+      const [a,b]=await Promise.all([fetch(api+"?language="+lang,{cache:"no-store"}),fetch(shopApi+"?language="+lang,{cache:"no-store"})]);
+      if(!a.ok)throw Error("catalogue "+a.status);const data=await a.json(),shopData=b.ok?await b.json():null;if(id!==token)return;
+      if(data.status!==200||!Array.isArray(data.data))throw Error("invalid catalogue payload");
+      if(shopData?.status===200)buildShop(shopData.data);
+      items=data.data.filter(x=>x?.id&&x?.name&&x?.type&&x?.rarity&&!blocked.has(typeOf(x))).sort((a,b)=>addedOf(b)-addedOf(a));
+      const t=words[lang];populate(type,items.map(typeOf),t.types);populate(rarity,items.map(rarityOf),t.rarities);populate(series,items.map(seriesOf),t.series);populate($("#cosmetic-set"),items.map(setOf),t.sets);
+      translate();renderSets();renderBundles();render();
+    }catch(e){if(id!==token)return;status.hidden=false;status.classList.add("catalog-error");status.innerHTML=safe(words[lang].failed)+' <button type="button" class="catalog-retry">'+safe(words[lang].retry)+'</button>';status.querySelector("button").addEventListener("click",load);count.textContent="—";}
   }
-  [search,typeSelect,raritySelect,seriesSelect,obtainSelect,priceSelect].forEach(el=>el.addEventListener(el===search?"input":"change",()=>{visibleLimit=pageSize;render();}));
-  loadMore.addEventListener("click",()=>{visibleLimit+=pageSize;render();});
-  window.addEventListener("tracker-language-change",e=>{
-    const next=e.detail?.language==="ru"?"ru":"en";
-    if(next!==language){language=next;translations();load();}
-  });
-  translations();load();
+  [search,type,rarity,series,$("#cosmetic-set"),obtain,price].forEach(el=>el.addEventListener(el===search?"input":"change",()=>{limit=pageSize;render();}));
+  more.addEventListener("click",()=>{limit+=pageSize;render();});
+  window.addEventListener("tracker-language-change",e=>{const next=e.detail?.language==="ru"?"ru":"en";if(next!==lang){lang=next;translate();load();}});
+  translate();load();
 })();
