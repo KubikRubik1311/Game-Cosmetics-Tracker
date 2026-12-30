@@ -124,7 +124,7 @@ function setLanguage(nextLanguage) {
     ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В ПЛАНАХ","Одежда и скины оружия","Одежда персонажей, скины оружия и косметика транспорта.","Трекер в планах"],
     ["ПОЗЖЕ","ПЕСОЧНИЦА","В ПЛАНАХ","Скины и плащи","Скины игроков, плащи и косметическая настройка.","Трекер в планах"],
     ["ПОЗЖЕ","ТАКТИЧЕСКИЙ ШУТЕР","В ПЛАНАХ","Косметика оперативников","Форма оперативников, головные уборы, скины оружия и брелоки.","Трекер в планах"],
-    ["ПОЗЖЕ","MOBA","В ПЛАНАХ","Облики чемпионов","Облики чемпионов, хромы, эмоции и облики тотемов.","Трекер в планах"]
+    ["КАТАЛОГ ДОСТУПЕН","MOBA","В РАЗРАБОТКЕ","Облики чемпионов","Каталог обликов чемпионов с поиском и фильтром по персонажам.","Открыть каталог"]
   ] : [
     ["FIRST TRACKER","BATTLE ROYALE","IN DEVELOPMENT","Cosmetics","Outfits, emotes, pickaxes, gliders and item shop history.","Follow development"],
     ["COMING LATER","TACTICAL FPS","PLANNED","Weapon skins","Weapon collections, bundles and cosmetic releases.","Planned tracker"],
@@ -135,7 +135,7 @@ function setLanguage(nextLanguage) {
     ["COMING LATER","BATTLE ROYALE","PLANNED","Outfits & weapon skins","Character outfits, weapon skins and vehicle cosmetics.","Planned tracker"],
     ["COMING LATER","SANDBOX","PLANNED","Skins & capes","Player skins, capes and cosmetic customisation.","Planned tracker"],
     ["COMING LATER","TACTICAL FPS","PLANNED","Operator cosmetics","Operator uniforms, headgear, weapon skins and charms.","Planned tracker"],
-    ["COMING LATER","MOBA","PLANNED","Champion skins","Champion skins, chromas, emotes and ward skins.","Planned tracker"]
+    ["CATALOGUE LIVE","MOBA","IN DEVELOPMENT","Champion skins","Champion skin catalogue with search and champion filters.","Open catalogue"]
   ];
   gameCards.forEach((card, i) => {
     const d = cards[i];
