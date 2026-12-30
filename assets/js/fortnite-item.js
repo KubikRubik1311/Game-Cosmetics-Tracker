@@ -33,6 +33,7 @@ const acquisition=offer?(offer.bundle?t.bundle+(offer.name?" — "+offer.name:""
 const state=document.querySelector("#item-acquisition");state.textContent=acquisition+" · "+price;state.classList.toggle("warning",!offer);
 const rows=[[t.type,t.types[typeOf(item)]||label(item.type)||t.unknown],[t.rarity,label(item.rarity)||t.unknown],[t.series,label(item.series)||t.unknown],[t.set,setOf(item)||t.unknown],[t.introduced,item.introduction?.text||t.unknown],[t.added,date(item.added)]];
 document.querySelector("#item-details").innerHTML=rows.map(([k,v])=>'<div class="detail-row"><b>'+safe(k)+'</b><span>'+safe(v)+'</span></div>').join("");
+sectionTitle("offer-items-title",t.offerItems);sectionTitle("related-set-title",t.relatedSet);
 const variants=Array.isArray(item.variants)?item.variants:[];
 const variantHtml=variants.map((v,i)=>{const opts=Array.isArray(v.options)?v.options:[];return '<article class="variant-card"><h3>'+safe(v.channel||v.name||t.option+" "+(i+1))+'</h3><div class="variant-options">'+opts.map(o=>{const im=o.image||o.previewImage||o.previewImages?.[0];return '<div class="variant-option">'+(im?'<img src="'+safe(im)+'" alt="" loading="lazy">':"")+'<span>'+safe(o.name||o.tag||o.value||t.option)+'</span></div>';}).join("")+'</div></article>';}).join("");
 document.querySelector("#item-variants").innerHTML=variants.length?variantHtml:'<p class="catalog-source">'+safe(t.noStyles)+'</p>';
