@@ -83,7 +83,7 @@
       if(data.status!==200||!Array.isArray(data.data))throw Error("invalid catalogue payload");
       if(shopData?.status===200)buildShop(shopData.data);
       historyMap=new Map(Object.entries(historyData?.items||{}));
-      items=data.data.filter(x=>x?.id&&x?.name&&x?.type&&x?.rarity&&!blocked.has(typeOf(x))).sort((a,b)=>addedOf(b)-addedOf(a));
+      const unique=new Map();for(const x of data.data){if(!x?.id||!x?.name||blocked.has(typeOf(x)))continue;if(!unique.has(x.id))unique.set(x.id,x);}items=[...unique.values()].sort((a,b)=>addedOf(b)-addedOf(a));
       const t=words[lang];populate(type,items.map(typeOf),t.types);populate(rarity,items.map(rarityOf),t.rarities);populate(series,items.map(seriesOf),t.series);populate($("#cosmetic-set"),items.map(setOf),t.sets);
       translate();renderSets();renderBundles();render();
     }catch(e){if(id!==token)return;status.hidden=false;status.classList.add("catalog-error");status.innerHTML=safe(words[lang].failed)+' <button type="button" class="catalog-retry">'+safe(words[lang].retry)+'</button>';status.querySelector("button").addEventListener("click",load);count.textContent="—";}
