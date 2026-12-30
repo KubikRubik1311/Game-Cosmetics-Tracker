@@ -1,9 +1,9 @@
 (() => {
 const status=document.querySelector("#item-status"),content=document.querySelector("#item-content"),errorBox=document.querySelector("#item-error"),button=document.querySelector(".language-toggle");
-let lang="en",catalogItems=[],currentItem=null,currentOffer=null;
+let lang="en",catalogItems=[],priceHistory={},currentItem=null,currentOffer=null;
 try{const saved=localStorage.getItem("cosmetic-tracker-language");if(saved==="ru"||saved==="en")lang=saved;}catch(e){}
 const blocked=new Set(["pickaxe","wrap"]);
-const historical={CID_703_Athena_Commando_M_Cyclone:{price:1500,firstSeen:"2020-04-22",lastSeen:"2020-04-27",source:"Fortnite.GG / fnbr"}};
+const historical={CID_703_Athena_Commando_M_Cyclone:{price:1500,date:"2020-04-27",bundle:false}};
 const words={
 en:{loading:"Loading item details…",notFound:"Item not found, or this cosmetic category is not shown in this catalogue.",error:"Could not load item details. Check your connection and try again.",unknown:"Not confirmed",type:"Type",rarity:"Rarity",series:"Series",set:"Set",introduced:"First introduced",added:"Added to game data",price:"Current Item Shop price",method:"How to get it",current:"Currently listed in the Item Shop",bundle:"Included in a current offer",unknownMethod:"The original acquisition method could not be verified from the available data.",individual:"Individual offer",bundlePrice:"Bundle offer",description:"Description",variants:"Styles and variants",source:"Data source",shop:"Open official Item Shop",back:"← Fortnite cosmetics",buttonBack:"Back to catalogue",disclaimer:"The price shown is the current shop snapshot only. It is not a historical or guaranteed future price.",pageTitle:"Fortnite cosmetic | Cosmetic Tracker",offerItems:"Included in this shop offer",relatedSet:"More cosmetics from this set",noStyles:"No style information was provided for this item.",noOfferItems:"The provider did not return the offer contents.",priceUnknown:"Price not provided",variantsLabel:"variants",option:"Option",setUnknown:"No set information",types:{outfit:"Outfit",backpack:"Back bling",emote:"Emote",glider:"Glider",contrail:"Contrail",loadingscreen:"Loading screen",music:"Music",spray:"Spray",toy:"Toy",emoji:"Emoji",banner:"Banner",shoe:"Shoes",pet:"Pet",sidekick:"Sidekick",instrument:"Instrument",car:"Car",vehicle:"Vehicle"}},
 ru:{loading:"Загружаем сведения о предмете…",notFound:"Предмет не найден или его категория не отображается в этом каталоге.",error:"Не удалось загрузить сведения. Проверь подключение и попробуй ещё раз.",unknown:"Не подтверждено",type:"Тип",rarity:"Редкость",series:"Серия",set:"Набор",introduced:"Впервые добавлен",added:"Добавлен в игровые данные",price:"Текущая цена в магазине",method:"Как получить",current:"Сейчас представлен в магазине предметов",bundle:"Входит в текущее предложение",unknownMethod:"Первоначальный способ получения не удалось подтвердить по доступным данным.",individual:"Отдельное предложение",bundlePrice:"Цена набора",description:"Описание",variants:"Стили и варианты",source:"Источник данных",shop:"Открыть официальный магазин",back:"← Косметика Fortnite",buttonBack:"Назад в каталог",disclaimer:"Показана только цена текущего магазина. Это не историческая цена и не гарантия будущей стоимости.",pageTitle:"Косметика Fortnite | Cosmetic Tracker",offerItems:"Входит в это предложение магазина",relatedSet:"Другие предметы из этого набора",noStyles:"Источник не предоставил сведения о стилях этого предмета.",noOfferItems:"Источник не вернул состав предложения.",priceUnknown:"Цена не указана",variantsLabel:"вариантов",option:"Вариант",setUnknown:"Нет данных о наборе",types:{outfit:"Облик",backpack:"Украшение на спину",emote:"Эмоция",glider:"Дельтаплан",contrail:"След",loadingscreen:"Экран загрузки",music:"Музыка",spray:"Граффити",toy:"Игрушка",emoji:"Эмодзи",banner:"Знамя",shoe:"Обувь",pet:"Питомец",sidekick:"Компаньон",instrument:"Инструмент",car:"Машина",vehicle:"Транспорт"}}
@@ -29,10 +29,11 @@ document.querySelector("#item-description").textContent=item.description||t.unkn
 document.querySelector("#item-kicker").textContent="FORTNITE · "+(t.types[typeOf(item)]||label(item.type)||"COSMETIC").toUpperCase();
 document.querySelector("#item-art").innerHTML=image?'<img src="'+safe(image)+'" alt="'+safe(item.name)+'" referrerpolicy="no-referrer">':'<span>✦</span>';
 document.querySelector("#item-badges").innerHTML='<span class="item-badge">'+safe(t.types[typeOf(item)]||label(item.type)||t.unknown)+'</span><span class="item-badge">'+safe(label(item.rarity)||t.unknown)+'</span>'+(item.series?.value?'<span class="item-badge">'+safe(item.series.value)+'</span>':"");
-const history=historical[item.id]||null;
-const effectiveOffer=offer||history;
-const price=offer?(offer.bundle?t.bundlePrice:t.individual)+" · "+priceText(offer):history?(lang==="ru"?"Историческая цена":"Historical price")+": "+priceText(history):t.unknown;
-const acquisition=offer?(offer.bundle?t.bundle+(offer.name?" — "+offer.name:""):t.current):history?(lang==="ru"?"Ранее продавался в магазине: 22–27 апреля 2020 г. Сейчас в текущем магазине отсутствует.":"Previously sold in the Item Shop: April 22–27, 2020. Not in the current shop."):t.unknownMethod;
+const history=historical[item.id]||priceHistory[item.id]||null;
+const activeOffer=offer&&offer.price!==null&&offer.price!==undefined?offer:null;
+const chosenPrice=activeOffer||history;
+const price=chosenPrice?(chosenPrice.bundle?t.bundlePrice:t.individual)+" · "+priceText(chosenPrice)+(chosenPrice.date?" · "+chosenPrice.date:""):t.unknown;
+const acquisition=activeOffer?(activeOffer.bundle?t.bundle+(activeOffer.name?" — "+activeOffer.name:""):t.current):history?(lang==="ru"?"Последнее зафиксированное появление в магазине: "+history.date+". Это историческая цена, не текущая.":"Last recorded Item Shop appearance: "+history.date+". This is a historical price, not a current offer."):t.unknownMethod;
 const state=document.querySelector("#item-acquisition");state.textContent=acquisition+" · "+price;state.classList.toggle("warning",!offer);
 const rows=[[t.type,t.types[typeOf(item)]||label(item.type)||t.unknown],[t.rarity,label(item.rarity)||t.unknown],[t.series,label(item.series)||t.unknown],[t.set,setOf(item)||t.unknown],[t.introduced,item.introduction?.text||t.unknown],[t.added,date(item.added)]];
 document.querySelector("#item-details").innerHTML=rows.map(([k,v])=>'<div class="detail-row"><b>'+safe(k)+'</b><span>'+safe(v)+'</span></div>').join("");
@@ -58,9 +59,9 @@ const id=new URLSearchParams(location.search).get("id");
 if(!id){status.hidden=true;errorBox.hidden=false;errorBox.textContent=words[lang].notFound;return;}
 status.innerHTML='<span class="catalog-spinner"></span><span>'+safe(words[lang].loading)+'</span>';
 try{
-const [a,b]=await Promise.all([fetch("https://fortnite-api.com/v2/cosmetics/br?language="+lang,{cache:"no-store"}),fetch("https://fortnite-api.com/v2/shop?language="+lang,{cache:"no-store"})]);
+const [a,b,h]=await Promise.all([fetch("https://fortnite-api.com/v2/cosmetics?language="+lang,{cache:"no-store"}),fetch("https://fortnite-api.com/v2/shop?language="+lang,{cache:"no-store"}),fetch("../../data/fortnite-price-history.json",{cache:"force-cache"})]);
 if(!a.ok)throw Error("cosmetics "+a.status);
-const catalog=await a.json(),shopData=b.ok?await b.json():null;
+const catalog=await a.json(),shopData=b.ok?await b.json():null,historyData=h.ok?await h.json():null;priceHistory=historyData?.items||{};
 if(catalog.status!==200||!Array.isArray(catalog.data))throw Error("invalid response");
 catalogItems=catalog.data.filter(x=>x?.id&&!blocked.has(typeOf(x)));
 const item=catalogItems.find(x=>x.id===id);
