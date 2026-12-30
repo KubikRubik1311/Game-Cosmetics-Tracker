@@ -59,9 +59,19 @@ const id=new URLSearchParams(location.search).get("id");
 if(!id){status.hidden=true;errorBox.hidden=false;errorBox.textContent=words[lang].notFound;return;}
 status.innerHTML='<span class="catalog-spinner"></span><span>'+safe(words[lang].loading)+'</span>';
 try{
-const [a,b,h]=await Promise.all([fetch("https://fortnite-api.com/v2/cosmetics?language="+lang,{cache:"no-store"}),fetch("https://fortnite-api.com/v2/shop?language="+lang,{cache:"no-store"}),fetch("../../data/fortnite-price-history.json",{cache:"force-cache"})]);
-if(!a.ok)throw Error("cosmetics "+a.status);
-const catalog=await a.json(),shopData=b.ok?await b.json():null,historyData=h.ok?await h.json():null;priceHistory=historyData?.items||{};
+const results=await Promise.allSettled([
+fetch("../../data/fortnite-cosmetics.json",{cache:"no-store"}),
+fetch("https://fortnite-api.com/v2/shop?language="+lang,{cache:"no-store"}),
+fetch("../../data/fortnite-price-history.json",{cache:"force-cache"})
+]);
+if(results[0].status!=="fulfilled")throw Error("catalogue snapshot unavailable");
+const a=results[0].value;
+if(!a.ok)throw Error("cosmetics snapshot "+a.status);
+const catalog=await a.json();
+let shopData=null,historyData=null;
+if(results[1].status==="fulfilled"&&results[1].value.ok){try{shopData=await results[1].value.json();}catch(e){}}
+if(results[2].status==="fulfilled"&&results[2].value.ok){try{historyData=await results[2].value.json();}catch(e){}}
+priceHistory=historyData?.items||{};
 if(catalog.status!==200||!Array.isArray(catalog.data))throw Error("invalid response");
 catalogItems=catalog.data.filter(x=>x?.id&&!blocked.has(typeOf(x)));
 const item=catalogItems.find(x=>x.id===id);
