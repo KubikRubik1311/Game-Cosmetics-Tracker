@@ -69,7 +69,7 @@
     });
   }
   function render(){
-    const t=words[lang],found=filtered(),shown=found.slice(0,limit);count.textContent=found.length.toLocaleString()+" "+t.results;const progress=$("#catalog-progress");if(progress)progress.textContent=(lang==="ru"?"Загружено: ":"Loaded: ")+items.length.toLocaleString()+" / 22 970";
+    const t=words[lang],found=filtered(),shown=found.slice(0,limit);count.textContent=found.length.toLocaleString()+" "+t.results;const progress=$("#catalog-progress");if(progress)progress.textContent=(lang==="ru"?"Загружено: ":"Loaded: ")+items.length.toLocaleString();
     grid.innerHTML=shown.map(x=>{const img=imageOf(x),s=shopMap.get(x.id),h=historyMap.get(x.id),added=addedOf(x),set=setOf(x),priceText=s?(s.bundle?t.bundlePrice+": ":t.itemPrice+": ")+(s.price!==null&&s.price!==undefined?money(s.price)+" V-Bucks":t.noPriceText):h?(h.bundle?t.bundlePrice+": ":t.historical+": ")+money(h.price)+" V-Bucks · "+h.date:t.noPrice;
       return '<a class="cosmetic-card" href="item.html?id='+encodeURIComponent(x.id)+'"><div class="cosmetic-art rarity-'+safe(rarityOf(x))+'">'+(img?'<img src="'+safe(img)+'" alt="'+safe(x.name)+'" loading="lazy" referrerpolicy="no-referrer">':'<span>✦</span>')+'</div><div class="cosmetic-card-info"><h3>'+safe(x.name)+'</h3><div class="cosmetic-meta"><span>'+safe(t.typesMap[typeOf(x)]||label(x.type))+'</span><span class="rarity-label">'+safe(label(x.rarity))+'</span></div>'+(set?'<p class="cosmetic-set-name">'+safe(set)+'</p>':'')+'<p class="cosmetic-price">'+safe(priceText)+'</p>'+(added?'<p class="cosmetic-added">'+safe(t.added)+': '+new Date(added).toLocaleDateString(lang==="ru"?"ru-RU":"en-US")+'</p>':'')+'<span class="cosmetic-open">'+safe(t.details)+'</span></div></a>';
     }).join("");
