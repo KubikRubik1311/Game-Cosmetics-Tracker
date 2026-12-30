@@ -1,0 +1,34 @@
+name: Refresh Fortnite cosmetics catalogue
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_fortnite_catalog.py"
+      - ".github/workflows/fortnite-catalog.yml"
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Build catalogue snapshot
+        run: python scripts/update_fortnite_catalog.py
+      - name: Commit updated catalogue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fortnite-cosmetics.json
+          if git diff --cached --quiet; then
+            echo "Catalogue is already up to date"
+          else
+            git commit -m "Refresh Fortnite cosmetics catalogue"
+            git push
+          fi
