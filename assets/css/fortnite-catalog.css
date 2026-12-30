@@ -23,3 +23,5 @@
 .cosmetic-set-name,.cosmetic-added{margin:7px 0 0;color:#9da8bc;font-size:10px;line-height:1.4}
 .cosmetic-added{color:#8f9bb0}
 @media(max-width:600px){.sets-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bundles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bundle-card>img,.bundle-placeholder{height:125px}}
+
+.catalog-progress{margin:-12px 0 18px;color:#a99cff;font-size:12px;font-weight:600;letter-spacing:.02em}
