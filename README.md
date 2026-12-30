@@ -17,7 +17,7 @@ The repository currently contains the responsive homepage prototype. It includes
 1. Build the first Fortnite cosmetics catalogue and item history.
 2. Identify reliable, permitted data sources and document attribution/licensing.
 3. Add more game trackers as separate modules.
-4. Add community feedback and contact channels.
+4. Improve feedback and contact channels; add community features only when there is a real place and moderation plan.
 5. Improve search discoverability with accurate page metadata, sitemap and search-engine registration.
 
 ## Development
@@ -32,4 +32,4 @@ This is an unofficial fan-made project and is not affiliated with, endorsed by, 
 
 ## Contact
 
-A real project contact address will be added before public launch. The current homepage mail link is a temporary placeholder and must be replaced.
+Project feedback: [Danyahubsupport@gmail.com](mailto:Danyahubsupport@gmail.com). The address is used for project feedback and suggestions.
