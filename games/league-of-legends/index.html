@@ -1,30 +1,55 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131d">
-<meta name="description" content="Explore League of Legends champion skins, chromas, emotes and ward skins. Follow catalogue development.">
-  <link rel="canonical" href="https://kubikrubik1311.github.io/Game-Cosmetics-Tracker/games/league-of-legends/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Cosmetic Tracker">
-  <meta property="og:title" content="League of Legends Cosmetics Tracker | Cosmetic Tracker">
-  <meta property="og:description" content="Explore League of Legends champion skins, chromas, emotes and ward skins. Follow catalogue development.">
-  <meta property="og:url" content="https://kubikrubik1311.github.io/Game-Cosmetics-Tracker/games/league-of-legends/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="League of Legends Cosmetics Tracker | Cosmetic Tracker">
-  <meta name="twitter:description" content="Explore League of Legends champion skins, chromas, emotes and ward skins. Follow catalogue development.">
-
-<title>League of Legends Cosmetics Tracker | Cosmetic Tracker</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d">
+<meta name="description" content="Browse League of Legends champion skins with search, champion filters and shuffled catalogue order. Independent fan project.">
+<link rel="canonical" href="https://kubikrubik1311.github.io/Game-Cosmetics-Tracker/games/league-of-legends/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cosmetic Tracker">
+<meta property="og:title" content="League of Legends Skins Tracker | Cosmetic Tracker">
+<meta property="og:description" content="Browse League of Legends champion skins in one searchable catalogue.">
+<meta property="og:url" content="https://kubikrubik1311.github.io/Game-Cosmetics-Tracker/games/league-of-legends/">
+<title>League of Legends Skins Tracker | Cosmetic Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/styles.css"><link rel="stylesheet" href="../../assets/css/game-page.css">
+<link rel="stylesheet" href="../../assets/css/styles.css">
+<link rel="stylesheet" href="../../assets/css/game-page.css">
+<link rel="stylesheet" href="../../assets/css/fortnite-catalog.css">
 <script src="../../assets/js/game-page.js" defer></script>
+<script src="../../assets/js/league-catalog.js" defer></script>
 </head>
 <body class="tracker-page">
-<header class="site-header"><a class="brand" href="../../index.html"><span class="brand-mark">C<span>·</span></span><span class="brand-name">COSMETIC<span>TRACKER</span></span></a><button class="language-toggle" type="button" aria-label="Switch language">RU</button></header>
-<main class="tracker-main" data-game data-name="League of Legends" data-status-en="PLANNED" data-status-ru="В ПЛАНАХ" data-description-en="Champion skins, chromas, emotes and ward skins." data-description-ru="Облики чемпионов, хромы, эмоции и облики тотемов.">
+<header class="site-header">
+  <a class="brand" href="../../index.html"><span class="brand-mark">C<span>·</span></span><span class="brand-name">COSMETIC<span>TRACKER</span></span></a>
+  <button class="language-toggle" type="button" aria-label="Switch language">RU</button>
+</header>
+<main class="tracker-main" data-game data-name="League of Legends" data-status-en="LIVE CATALOGUE" data-status-ru="ЖИВОЙ КАТАЛОГ" data-description-en="Browse champion skins with images, search and champion filters." data-description-ru="Просматривай облики чемпионов с изображениями, поиском и фильтром по чемпионам.">
 <a class="back-link" href="../../index.html#games">← All games</a>
-<section class="tracker-hero" data-mark="LE"><div class="tracker-kicker">COSMETIC TRACKER</div><h1>League of Legends</h1><p>Champion skins, chromas, emotes and ward skins.</p><span class="tracker-status">PLANNED</span></section>
-<section class="tracker-section"><h2>Cosmetic categories</h2><div class="category-grid"><article class="category-tile"><b>Character cosmetics</b><span>Browse outfits, skins and character appearance options.</span></article><article class="category-tile"><b>Equipment & items</b><span>Explore game-specific cosmetic equipment and customisation.</span></article><article class="category-tile"><b>Collections & history</b><span>Follow releases, sets and historical appearances when verified data is available.</span></article></div>
-<div class="catalog-notice"><h3>The catalogue is not connected yet</h3><p>This game has its own page, but its live cosmetic catalogue and item history are not available yet. We will publish entries only after checking reliable data sources and usage permissions.</p><div class="tracker-actions"><a class="button button-primary feedback-link" href="mailto:Danyahubsupport@gmail.com?subject=Cosmetic%20Tracker%20suggestion">Suggest a feature</a><a class="button button-quiet" href="../../index.html#games">All games</a></div></div></section>
-</main><footer class="tracker-footer">Created by Danya within the Danya Hub ecosystem · Independent fan project</footer>
-</body></html>
+<section class="tracker-hero" data-mark="LE">
+  <div class="tracker-kicker">COSMETIC TRACKER</div>
+  <h1>League of Legends</h1>
+  <p>Champion skins, searchable in one catalogue.</p>
+  <span class="tracker-status">LIVE CATALOGUE</span>
+</section>
+<section class="fortnite-catalog lol-catalog" data-lol-catalog>
+  <div class="catalog-heading">
+    <div><div class="tracker-kicker">RIOT DATA DRAGON</div><h2>Champion skins</h2><p>Browse champion skins from Riot's public static data.</p></div>
+    <div class="catalog-count" id="lol-count">—</div>
+  </div>
+  <div class="catalog-controls lol-controls">
+    <label class="catalog-search"><span aria-hidden="true">⌕</span><input id="lol-search" type="search" placeholder="Search skin or champion…" autocomplete="off"></label>
+    <label class="catalog-select-label"><span>Champion</span><select id="lol-champion"><option value="">All champions</option></select></label>
+    <button class="catalog-retry lol-shuffle" id="lol-shuffle" type="button">Shuffle items</button>
+  </div>
+  <div class="catalog-status" id="lol-status" role="status" aria-live="polite">Loading champion skins from Riot Data Dragon…</div>
+  <div class="cosmetic-grid" id="lol-skin-grid"></div>
+  <p class="catalog-source">Source: <a href="https://developer.riotgames.com/docs/lol" target="_blank" rel="noopener noreferrer">Riot Games Data Dragon</a>. Prices and acquisition methods are not included in the public static skin data. Availability can vary by region and time; check the game client.</p>
+  <p class="catalog-source">League of Legends and its assets are trademarks and/or copyrighted works of Riot Games. Cosmetic Tracker is an independent fan project and is not affiliated with or endorsed by Riot Games.</p>
+</section>
+</main>
+<footer class="tracker-footer">Created by Danya within the Danya Hub ecosystem · Independent fan project</footer>
+</body>
+</html>
