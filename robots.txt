@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kubikrubik1311.github.io/Game-Cosmetics-Tracker/sitemap.xml
