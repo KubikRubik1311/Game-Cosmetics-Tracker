@@ -1,0 +1,75 @@
+name: Submit a Fortnite cosmetic
+description: Suggest a cosmetic entry for the community catalogue
+title: "[Fortnite cosmetic] "
+labels: ["catalogue-submission", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submissions are reviewed before appearing on the public site. Do not upload copyrighted files unless you have permission to share them. Links and claims must be accurate.
+  - type: input
+    id: cosmetic_id
+    attributes:
+      label: Cosmetic ID
+      description: Stable item identifier, if known.
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Cosmetic name
+    validations:
+      required: true
+  - type: input
+    id: type
+    attributes:
+      label: Type
+      placeholder: "Outfit, emote, pickaxe..."
+    validations:
+      required: true
+  - type: input
+    id: rarity
+    attributes:
+      label: Rarity
+    validations:
+      required: true
+  - type: input
+    id: series
+    attributes:
+      label: Series / set (optional)
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: A public page supporting the item's details.
+    validations:
+      required: true
+  - type: input
+    id: image
+    attributes:
+      label: Image URL (optional)
+      description: Only submit an image you are allowed to display.
+  - type: input
+    id: video
+    attributes:
+      label: Video URL (optional)
+      description: Prefer a creator's public video; do not reupload it.
+  - type: dropdown
+    id: media_rights
+    attributes:
+      label: Media permission
+      description: Required if you supplied an image or video.
+      options:
+        - No media supplied
+        - I created it and can share it
+        - I have permission or a suitable licence
+        - It is permitted under the applicable fan-content policy
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Explain what should be checked or corrected.
+    validations:
+      required: false
