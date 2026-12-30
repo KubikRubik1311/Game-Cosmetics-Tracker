@@ -103,21 +103,38 @@ function setLanguage(nextLanguage) {
   searchInput.placeholder = t.search;
   searchInput.setAttribute("aria-label", t.search);
   filterButtons.forEach((button, i) => button.textContent = t.filters[i]);
-  const cards = [
-    [t.first, t.battle, t.inDev, t.cosmetics, t.fortniteDesc, t.follow],
-    [t.later, t.tactical, t.planned, t.weaponSkins, t.valorantDesc, t.plannedTracker],
-    [t.later, t.counter, t.planned, t.csCategory, t.csDesc, t.plannedTracker],
-    [t.later, t.soccer, t.planned, t.rocketCategory, t.rocketDesc, t.plannedTracker]
+  const cards = language === "ru" ? [
+    ["ПЕРВЫЙ ТРЕКЕР","КОРОЛЕВСКАЯ БИТВА","В РАЗРАБОТКЕ","Косметика","Облики, эмоции, кирки, дельтапланы и история магазина.","Следить за разработкой"],
+    ["ПОЗЖЕ","ТАКТИЧЕСКИЙ ШУТЕР","В ПЛАНАХ","Скины оружия","Коллекции оружия, наборы и новые косметические предметы.","Трекер в планах"],
+    ["ПОЗЖЕ","COUNTER-STRIKE","В ПЛАНАХ","Предметы и отделки","Отделки оружия, наклейки, кейсы и коллекции.","Трекер в планах"],
+    ["ПОЗЖЕ","ФУТБОЛ НА МАШИНАХ","В ПЛАНАХ","Кастомизация машин","Декали, колёса, кузова, ускорители и многое другое.","Трекер в планах"],
+    ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В ПЛАНАХ","Облики легенд и оружия","Облики легенд, косметика оружия, баннеры и эмоции.","Трекер в планах"],
+    ["ПОЗЖЕ","ГЕРОЙСКИЙ ШУТЕР","В ПЛАНАХ","Косметика героев","Облики героев, эмоции, вступления и многое другое.","Трекер в планах"],
+    ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В ПЛАНАХ","Одежда и скины оружия","Одежда персонажей, скины оружия и косметика транспорта.","Трекер в планах"],
+    ["ПОЗЖЕ","ПЕСОЧНИЦА","В ПЛАНАХ","Скины и плащи","Скины игроков, плащи и косметическая настройка.","Трекер в планах"],
+    ["ПОЗЖЕ","ТАКТИЧЕСКИЙ ШУТЕР","В ПЛАНАХ","Косметика оперативников","Форма оперативников, головные уборы, скины оружия и брелоки.","Трекер в планах"],
+    ["ПОЗЖЕ","MOBA","В ПЛАНАХ","Облики чемпионов","Облики чемпионов, хромы, эмоции и облики тотемов.","Трекер в планах"]
+  ] : [
+    ["FIRST TRACKER","BATTLE ROYALE","IN DEVELOPMENT","Cosmetics","Outfits, emotes, pickaxes, gliders and item shop history.","Follow development"],
+    ["COMING LATER","TACTICAL FPS","PLANNED","Weapon skins","Weapon collections, bundles and cosmetic releases.","Planned tracker"],
+    ["COMING LATER","COUNTER-STRIKE","PLANNED","Items & finishes","Weapon finishes, stickers, cases and collections.","Planned tracker"],
+    ["COMING LATER","SOCCER MEETS CARS","PLANNED","Car customisation","Decals, wheels, bodies, boosts and more.","Planned tracker"],
+    ["COMING LATER","HERO BATTLE ROYALE","PLANNED","Legend & weapon skins","Legend skins, weapon cosmetics, banners and emotes.","Planned tracker"],
+    ["COMING LATER","HERO SHOOTER","PLANNED","Hero cosmetics","Hero skins, emotes, highlight intros and more.","Planned tracker"],
+    ["COMING LATER","BATTLE ROYALE","PLANNED","Outfits & weapon skins","Character outfits, weapon skins and vehicle cosmetics.","Planned tracker"],
+    ["COMING LATER","SANDBOX","PLANNED","Skins & capes","Player skins, capes and cosmetic customisation.","Planned tracker"],
+    ["COMING LATER","TACTICAL FPS","PLANNED","Operator cosmetics","Operator uniforms, headgear, weapon skins and charms.","Planned tracker"],
+    ["COMING LATER","MOBA","PLANNED","Champion skins","Champion skins, chromas, emotes and ward skins.","Planned tracker"]
   ];
   gameCards.forEach((card, i) => {
     const d = cards[i];
+    if (!d) return;
     card.querySelector(".visual-label").textContent = d[0];
     card.querySelector(".visual-caption").textContent = d[1];
     card.querySelector(".status").textContent = d[2];
     card.querySelector(".game-category").textContent = d[3];
     card.querySelector(".game-info p").textContent = d[4];
-    card.querySelector(".card-link").textContent = d[5];
-    if (i === 0) card.querySelector(".card-link").insertAdjacentHTML("beforeend", " <span>↗</span>");
+    card.querySelector(".card-link").innerHTML = d[5] + " <span>↗</span>";
   });
   emptyState.textContent = t.empty;
   document.querySelector(".features-section .eyebrow").textContent = t.eyebrow[2];
