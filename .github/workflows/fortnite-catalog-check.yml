@@ -1,0 +1,33 @@
+name: Fortnite catalogue check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fortnite-catalogue-check
+  cancel-in-progress: false
+
+jobs:
+  validate-catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Validate our local catalogue
+        run: python scripts/check_fortnite_catalog.py
+      - name: Save check report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fortnite-catalog-status.json
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+          else
+            git commit -m "chore: update Fortnite catalogue check"
+            git push
+          fi
