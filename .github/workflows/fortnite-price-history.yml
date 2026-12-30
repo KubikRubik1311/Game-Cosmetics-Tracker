@@ -1,0 +1,33 @@
+name: Refresh Fortnite price history
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 5 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fortnite-price-history
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Refresh compact price index
+        run: python scripts/update_fortnite_price_history.py
+      - name: Commit changed price index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fortnite-price-history.json
+          if git diff --cached --quiet; then
+            echo "No price-history changes."
+          else
+            git commit -m "chore: refresh Fortnite price history"
+            git push
+          fi
