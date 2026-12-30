@@ -4,7 +4,7 @@ An independent, multi-game fan project for exploring and tracking in-game cosmet
 
 ## Current status
 
-The repository currently contains the responsive homepage prototype. It includes:
+The repository currently contains the responsive homepage prototype. No Fortnite API has been connected yet. It includes:
 - A multi-game directory
 - Search and status filters
 - Responsive navigation for mobile
@@ -15,7 +15,7 @@ The repository currently contains the responsive homepage prototype. It includes
 ## Planned direction
 
 1. Build the first Fortnite cosmetics catalogue and item history.
-2. Identify reliable, permitted data sources and document attribution/licensing.
+2. Verify data-source API terms, rate limits, image rights and attribution before integration.
 3. Add more game trackers as separate modules.
 4. Improve feedback and contact channels; add community features only when there is a real place and moderation plan.
 5. Improve search discoverability with accurate page metadata, sitemap and search-engine registration.
@@ -28,7 +28,7 @@ Open `index.html` in a browser to preview locally.
 
 ## Independence and trademarks
 
-This is an unofficial fan-made project and is not affiliated with, endorsed by, or sponsored by Epic Games, Riot Games, Valve, Psyonix or any other game publisher. All game names, logos and related marks belong to their respective owners. Use of game-related data and assets will be reviewed against the relevant terms and licenses.
+This is an unofficial fan-made project and is not affiliated with, endorsed by, or sponsored by Epic Games, Riot Games, Valve, Psyonix or any other game publisher. All game names, logos and related marks belong to their respective owners. The homepage includes the disclaimer required by Epic's Fan Content Policy. Use of game-related data and assets will be reviewed against the relevant terms and licenses.
 
 ## Contact
 
