@@ -100,7 +100,7 @@
       historyMap=new Map(Object.entries(historyData?.items||{}));
       const unique=new Map();for(const x of data.data){if(!x?.id||!x?.name||blocked.has(typeOf(x)))continue;if(!unique.has(x.id))unique.set(x.id,x);}items=[...unique.values()].sort((a,b)=>addedOf(b)-addedOf(a));
       const t=words[lang];populate(type,items.map(typeOf),t.types);populate(rarity,items.map(rarityOf),t.rarities);populate(series,items.map(seriesOf),t.series);populate($("#cosmetic-set"),items.map(setOf),t.sets);
-      translate();renderSets();renderBundles();render();
+      translate();render();
     }catch(e){if(id!==token)return;status.hidden=false;status.classList.add("catalog-error");status.innerHTML=safe(words[lang].failed)+' <button type="button" class="catalog-retry">'+safe(words[lang].retry)+'</button>';status.querySelector("button").addEventListener("click",load);count.textContent="—";}
   }
   [search,type,rarity,series,$("#cosmetic-set"),obtain,price].forEach(el=>el.addEventListener(el===search?"input":"change",()=>{limit=pageSize;render();}));
