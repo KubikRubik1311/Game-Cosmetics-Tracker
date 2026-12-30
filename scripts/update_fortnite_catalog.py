@@ -46,3 +46,25 @@ OUTPUT.write_text(
     encoding="utf-8",
 )
 print(f"Saved {len(filtered)} eligible cosmetics to {OUTPUT} ({OUTPUT.stat().st_size:,} bytes)")
+
+# Save the live shop as a same-origin snapshot too. A shop outage must not
+# prevent the cosmetics catalogue from refreshing.
+SHOP_OUTPUT = Path("data/fortnite-shop.json")
+SHOP_URL = "https://fortnite-api.com/v2/shop?language=en"
+try:
+    shop_request = urllib.request.Request(
+        SHOP_URL,
+        headers={"User-Agent": "Cosmetic-Tracker/1.0", "Accept": "application/json"},
+    )
+    with urllib.request.urlopen(shop_request, timeout=60) as response:
+        shop_payload = json.load(response)
+    if not isinstance(shop_payload, dict) or not isinstance(shop_payload.get("data"), dict):
+        raise RuntimeError("Unexpected shop response format")
+    SHOP_OUTPUT.write_text(
+        json.dumps(shop_payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    print(f"Saved current shop snapshot to {SHOP_OUTPUT}")
+except Exception as error:
+    print(f"Shop snapshot not refreshed: {error}")
+
