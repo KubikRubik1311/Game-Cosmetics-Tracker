@@ -25,3 +25,18 @@
 @media(max-width:600px){.sets-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bundles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bundle-card>img,.bundle-placeholder{height:125px}}
 
 .catalog-progress{margin:-12px 0 18px;color:#a99cff;font-size:12px;font-weight:600;letter-spacing:.02em}
+
+/* Refined Fortnite product cards */
+.cosmetic-card{display:flex;flex-direction:column;min-height:100%;border-radius:16px;background:linear-gradient(180deg,#1b2030,#151a26)}
+.cosmetic-art{position:relative;width:100%;aspect-ratio:1/1;min-height:150px;padding:12px}
+.cosmetic-art img{display:block;width:100%;height:100%;max-height:230px;object-fit:contain;padding:0;transition:transform .2s ease}
+.cosmetic-card:hover .cosmetic-art img{transform:scale(1.045)}
+.cosmetic-art.image-missing:after{content:"✦";font-size:38px;color:#a99cff}
+.cosmetic-card-info{display:flex;flex:1;flex-direction:column;gap:4px;padding:13px}
+.cosmetic-card h3{min-height:34px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.cosmetic-meta{align-items:flex-start;min-height:28px}
+.cosmetic-set-name{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.cosmetic-price{margin-top:auto;padding-top:7px;min-height:32px}
+.cosmetic-open{margin-top:5px}
+.catalog-shop-link{margin:0 0 18px}
+@media(max-width:600px){.cosmetic-art{min-height:130px;padding:8px}.cosmetic-card-info{padding:10px}.cosmetic-card h3{font-size:12px}}
