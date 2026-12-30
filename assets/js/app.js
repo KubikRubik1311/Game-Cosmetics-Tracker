@@ -7,7 +7,18 @@ const header = document.querySelector(".site-header");
 const languageButton = document.querySelector(".language-toggle");
 
 let activeFilter = "all";
-let language = localStorage.getItem("cosmetic-tracker-language") || "en";
+function readSavedLanguage() {
+  try {
+    const saved = localStorage.getItem("cosmetic-tracker-language");
+    return saved === "ru" || saved === "en" ? saved : "en";
+  } catch (error) {
+    return "en";
+  }
+}
+function saveLanguage(value) {
+  try { localStorage.setItem("cosmetic-tracker-language", value); } catch (error) {}
+}
+let language = readSavedLanguage();
 
 const translations = {
   en: {
@@ -154,7 +165,7 @@ function setLanguage(nextLanguage) {
   [t.footerAbout, t.footerCommunity, t.footerContact].forEach((v, i) => footerLinks[i].textContent = v);
   languageButton.textContent = language === "en" ? "RU" : "EN";
   languageButton.setAttribute("aria-label", language === "en" ? "Переключить язык на русский" : "Switch language to English");
-  localStorage.setItem("cosmetic-tracker-language", language);
+  saveLanguage(language);
   updateGames();
 }
 
