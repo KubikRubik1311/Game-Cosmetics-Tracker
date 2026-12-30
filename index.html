@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="Track game cosmetics, explore item collections and follow updates across your favourite games. An independent community project.">
+  <title>Cosmetic Tracker — Game cosmetics, in one place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Cosmetic Tracker home">
+      <span class="brand-mark">C<span>·</span></span>
+      <span class="brand-name">COSMETIC<span>TRACKER</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#games">Games</a>
+      <a href="#features">Features</a>
+      <a href="#community">Community</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="header-link" href="#community">Get involved <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> INDEPENDENT GAMING PROJECT</div>
+        <h1>Your games.<br><span class="gradient-text">Every cosmetic.</span><br>One place.</h1>
+        <p class="hero-copy">Explore item collections, follow cosmetic updates and keep track of the things you care about — across multiple games.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#games">Explore games <span>↘</span></a>
+          <a class="button button-quiet" href="#about">What is this?</a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> Built for players, shaped by the community.</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="orb-core"><span>CT</span></div>
+        <div class="float-card card-top"><span class="mini-icon">✦</span><span><b>Cosmetic library</b><small>Multiple games</small></span></div>
+        <div class="float-card card-bottom"><span class="pulse-icon">◉</span><span><b>Update watch</b><small>Stay in the loop</small></span></div>
+        <div class="spark spark-a">✧</div><div class="spark spark-b">✦</div>
+      </div>
+    </section>
+
+    <section class="games-section section-wrap" id="games">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE LIBRARY</div><h2>Choose your game<span class="accent-dot">.</span></h2><p class="section-copy">The platform is designed to grow. Pick a game to explore its tracker.</p></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="game-search" type="search" placeholder="Find a game..." autocomplete="off" aria-label="Find a game"></label>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter games">
+        <button class="filter-chip selected" data-filter="all" type="button">All games</button>
+        <button class="filter-chip" data-filter="available" type="button">In development</button>
+        <button class="filter-chip" data-filter="planned" type="button">Planned</button>
+      </div>
+      <div class="game-grid" id="game-grid">
+        <article class="game-card game-featured" data-name="Fortnite" data-status="available">
+          <div class="game-visual visual-fortnite"><span class="visual-label">FIRST TRACKER</span><div class="visual-symbol">F</div><div class="visual-caption">BATTLE ROYALE</div></div>
+          <div class="game-info"><div class="game-meta"><span class="status status-progress">IN DEVELOPMENT</span><span class="game-category">Cosmetics</span></div><h3>Fortnite</h3><p>Outfits, emotes, pickaxes, gliders and item shop history.</p><a class="card-link" href="#community">Follow development <span>↗</span></a></div>
+        </article>
+        <article class="game-card" data-name="VALORANT" data-status="planned">
+          <div class="game-visual visual-valorant"><span class="visual-label">COMING LATER</span><div class="visual-symbol">V</div><div class="visual-caption">TACTICAL FPS</div></div>
+          <div class="game-info"><div class="game-meta"><span class="status status-planned">PLANNED</span><span class="game-category">Weapon skins</span></div><h3>VALORANT</h3><p>Weapon collections, bundles and cosmetic releases.</p><span class="card-link muted-link">Planned tracker</span></div>
+        </article>
+        <article class="game-card" data-name="Counter-Strike 2 CS2" data-status="planned">
+          <div class="game-visual visual-cs"><span class="visual-label">COMING LATER</span><div class="game-symbol-cs">CS<span>2</span></div><div class="visual-caption">COUNTER-STRIKE</div></div>
+          <div class="game-info"><div class="game-meta"><span class="status status-planned">PLANNED</span><span class="game-category">Items & finishes</span></div><h3>Counter-Strike 2</h3><p>Weapon finishes, stickers, cases and collections.</p><span class="card-link muted-link">Planned tracker</span></div>
+        </article>
+        <article class="game-card" data-name="Rocket League" data-status="planned">
+          <div class="game-visual visual-rocket"><span class="visual-label">COMING LATER</span><div class="visual-symbol">RL</div><div class="visual-caption">SOCCER meets CARS</div></div>
+          <div class="game-info"><div class="game-meta"><span class="status status-planned">PLANNED</span><span class="game-category">Car customisation</span></div><h3>Rocket League</h3><p>Decals, wheels, bodies, boosts and more.</p><span class="card-link muted-link">Planned tracker</span></div>
+        </article>
+      </div>
+      <p class="empty-state" id="empty-state" hidden>No games match that search. Try another name.</p>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="section-wrap">
+        <div class="eyebrow">MADE FOR COLLECTORS</div><h2>More than a list<span class="accent-dot">.</span></h2>
+        <div class="feature-grid">
+          <article class="feature"><span class="feature-number">01</span><div class="feature-icon">⌕</div><h3>Discover</h3><p>Find cosmetics, browse categories and explore collections without digging through scattered pages.</p></article>
+          <article class="feature"><span class="feature-number">02</span><div class="feature-icon">◷</div><h3>Track</h3><p>Follow item appearances and updates where reliable public data is available.</p></article>
+          <article class="feature"><span class="feature-number">03</span><div class="feature-icon">◎</div><h3>Connect</h3><p>Share feedback, suggest features and help shape the next game trackers.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="community-section section-wrap" id="community">
+      <div class="community-panel"><div class="community-copy"><div class="eyebrow">THE COMMUNITY</div><h2>Built with players.<br><span class="gradient-text">Improved together.</span></h2><p>Have an idea, spotted an issue or want to suggest a game? The community space will be the place to help shape the project.</p><a class="button button-primary" href="mailto:community@example.com?subject=Cosmetic%20Tracker%20feedback">Send feedback <span>↗</span></a><small class="placeholder-note">Contact address is a temporary placeholder and will be replaced before launch.</small></div><div class="community-mark" aria-hidden="true"><div class="community-ring">CT</div><span>PLAYER POWERED</span></div></div>
+    </section>
+
+    <section class="about-section section-wrap" id="about">
+      <div class="eyebrow">ABOUT THIS PROJECT</div><h2>Independent by design<span class="accent-dot">.</span></h2>
+      <p>This is an independent fan-made project. It is not affiliated with, endorsed by, or sponsored by Epic Games, Riot Games, Valve, Psyonix or any game publisher. All game names and related marks belong to their respective owners.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">C<span>·</span></span><span class="brand-name">COSMETIC<span>TRACKER</span></span></a>
+    <span class="footer-copy">An independent project for gaming communities.</span>
+    <div class="footer-links"><a href="#about">About</a><a href="#community">Community</a><a href="mailto:community@example.com">Contact</a></div>
+    <span class="copyright">© <span id="year"></span> Cosmetic Tracker</span>
+  </footer>
+</body>
+</html>
