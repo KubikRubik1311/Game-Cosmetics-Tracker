@@ -144,7 +144,8 @@ function setLanguage(nextLanguage) {
   gameCards.forEach((card, i) => {
     const d = cards[i];
     if (!d) return;
-    card.dataset.status = d[2] === "CATALOGUE LIVE" || d[2] === "КАТАЛОГ ДОСТУПЕН" ? "available" : "planned";\n    card.querySelector(".visual-label").textContent = d[0];
+    card.dataset.status = d[2] === "CATALOGUE LIVE" || d[2] === "КАТАЛОГ ДОСТУПЕН" ? "available" : "planned";
+    card.querySelector(".visual-label").textContent = d[0];
     card.querySelector(".visual-caption").textContent = d[1];
     card.querySelector(".status").textContent = d[2];
     card.querySelector(".game-category").textContent = d[3];
