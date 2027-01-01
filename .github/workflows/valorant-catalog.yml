@@ -29,5 +29,6 @@ jobs:
             echo "VALORANT catalogue is already up to date"
           else
             git commit -m "Refresh VALORANT cosmetics catalogue"
+            git pull --rebase origin main
             git push
           fi
