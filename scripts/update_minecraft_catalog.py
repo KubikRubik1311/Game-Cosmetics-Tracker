@@ -2,6 +2,8 @@
 """Snapshot public Minecraft community skins from Mosaicary."""
 import json
 import re
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
@@ -16,12 +18,20 @@ HEADERS = {
 
 def fetch(url):
     request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return json.load(response)
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code != 429 or attempt == 4:
+                raise
+            delay = int(error.headers.get('Retry-After', '60'))
+            print('Mosaicary rate limit; waiting ' + str(delay) + 's before retry')
+            time.sleep(max(5, min(delay, 120)))
 
 items = []
 next_url = BASE + "?per=100&sort=popular"
-for _ in range(10):
+for _ in range(1):
     if not next_url:
         break
     payload = fetch(next_url)
