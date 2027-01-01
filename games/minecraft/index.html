@@ -2,25 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131d">
-<meta name="description" content="Browse community-published Minecraft player skins with preview images and creator credits.">
+<meta name="description" content="Browse Minecraft skins, capes and wearable 3D models from public community catalogues.">
 <link rel="canonical" href="https://kubikrubik1311.github.io/Game-Cosmetics-Tracker/games/minecraft/">
 <title>Minecraft Cosmetics Tracker | Cosmetic Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/styles.css"><link rel="stylesheet" href="../../assets/css/game-page.css">
-<script src="../../assets/js/game-page.js" defer></script><script src="../../assets/js/simple-catalog.js" defer></script>
+<script src="../../assets/js/game-page.js" defer></script><script src="../../assets/js/minecraft-catalog.js" defer></script>
 </head>
 <body class="tracker-page">
 <header class="site-header"><a class="brand" href="../../index.html"><span class="brand-mark">C<span>·</span></span><span class="brand-name">COSMETIC<span>TRACKER</span></span></a><button class="language-toggle" type="button" aria-label="Switch language">RU</button></header>
-<main class="tracker-main" data-game data-catalog="../../data/minecraft-cosmetics.json" data-download-base="https://mosaicary.com/api/skins/" data-name="Minecraft" data-status-en="CATALOGUE CONNECTED" data-status-ru="КАТАЛОГ ПОДКЛЮЧЁН" data-description-en="Browse community-published Minecraft player skins with preview images and creator credits." data-description-ru="Просматривай опубликованные сообществом скины Minecraft с изображениями и указанием авторов.">
+<main class="tracker-main" data-game data-name="Minecraft" data-status-en="LIVE COMMUNITY CATALOGUE" data-status-ru="ЖИВОЙ КАТАЛОГ СООБЩЕСТВА" data-description-en="Browse community skins, capes and wearable 3D models. More items load as you browse." data-description-ru="Просматривай скины, плащи и носимые 3D-модели сообщества. Новые предметы подгружаются по мере просмотра.">
 <a class="back-link" href="../../index.html#games">← All games</a>
-<section class="tracker-hero" data-mark="MI"><div class="tracker-kicker">COSMETIC TRACKER</div><h1>Minecraft</h1><p>Browse community-published Minecraft player skins with preview images and creator credits.</p><span class="tracker-status">CATALOGUE CONNECTED</span></section>
-<section class="tracker-section simple-catalog">
-<div class="catalog-heading"><div><div class="tracker-kicker">COMMUNITY CATALOGUE</div><h2>Minecraft cosmetics</h2><p>Search and filter the latest saved public-data snapshot.</p></div><div class="catalog-count" id="catalog-count">—</div></div>
-<div class="simple-catalog-controls"><input id="catalog-search" type="search" placeholder="Search by name…" autocomplete="off" aria-label="Search catalogue"><select id="catalog-filter" aria-label="Filter by category"><option value="">All categories</option></select></div>
-<div class="catalog-status" id="catalog-status" role="status" aria-live="polite">Loading catalogue…</div>
-<div class="simple-catalog-grid" id="catalog-grid"></div>
-<p class="catalog-source">Source: <a href="https://mosaicary.com/developers" target="_blank" rel="noopener noreferrer">Mosaicary</a>. These are community-published player skins, not an official Minecraft Marketplace catalogue. Check each item's licence before reuse. Cosmetic Tracker is an independent fan project and is not affiliated with the game publisher.</p>
+<section class="tracker-hero" data-mark="MI"><div class="tracker-kicker">COSMETIC TRACKER</div><h1>Minecraft</h1><p>Browse community skins, capes and wearable 3D models.</p><span class="tracker-status">LIVE COMMUNITY CATALOGUE</span></section>
+<section class="tracker-section simple-catalog minecraft-catalog">
+<div class="catalog-heading"><div><div class="tracker-kicker">COMMUNITY CATALOGUE</div><h2>Minecraft cosmetics</h2><p id="minecraft-catalog-intro">Choose a category. More entries load as you browse.</p></div><div class="catalog-count" id="minecraft-count">—</div></div>
+<div class="minecraft-tabs" role="tablist" aria-label="Minecraft catalogue categories">
+<button type="button" class="minecraft-tab is-active" data-kind="skins" role="tab" aria-selected="true">Skins</button>
+<button type="button" class="minecraft-tab" data-kind="capes" role="tab" aria-selected="false">Capes</button>
+<button type="button" class="minecraft-tab" data-kind="wearables" role="tab" aria-selected="false">Wearable 3D models</button>
+</div>
+<div class="simple-catalog-controls"><input id="minecraft-search" type="search" placeholder="Search by name…" autocomplete="off" aria-label="Search Minecraft catalogue"></div>
+<div class="catalog-status" id="minecraft-status" role="status" aria-live="polite">Loading catalogue…</div>
+<div class="simple-catalog-grid" id="minecraft-grid"></div>
+<div class="minecraft-more-wrap"><button type="button" class="button button-primary" id="minecraft-more" hidden>Load more</button></div>
+<p class="catalog-source">Community data and previews: <a href="https://mosaicary.com/developers" target="_blank" rel="noopener noreferrer">Mosaicary API</a>. Skins, capes and models are community or publicly listed items; check each item's licence before reuse. Skin/cape file downloads share the source's daily per-address limit. Cosmetic Tracker is an independent fan project and is not affiliated with Mojang or Microsoft.</p>
 <div class="tracker-actions"><a class="button button-primary feedback-link" href="mailto:Danyahubsupport@gmail.com?subject=Minecraft%20catalogue%20feedback">Suggest a correction</a><a class="button button-quiet" href="../../index.html#games">All games</a></div>
 </section>
 </main><footer class="tracker-footer">Created by Danya within the Danya Hub ecosystem · Independent fan project</footer>
