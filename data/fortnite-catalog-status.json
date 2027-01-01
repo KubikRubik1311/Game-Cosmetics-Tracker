@@ -1,0 +1,12 @@
+{
+  "game": "fortnite",
+  "checkedAt": "2027-01-01T20:05:40.481489+00:00",
+  "databaseUpdatedAt": null,
+  "itemsTotal": 13492,
+  "itemsWithNames": 13492,
+  "itemsMissingNames": 0,
+  "itemsWithInvalidImageUrls": 0,
+  "result": "ok",
+  "source": "fortnite-api.com",
+  "note": "Structural validation of the locally saved API snapshot; it does not certify that every cosmetic is present or every image is reachable."
+}\n
