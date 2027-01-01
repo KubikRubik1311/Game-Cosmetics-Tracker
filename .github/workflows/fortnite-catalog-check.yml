@@ -3,7 +3,12 @@ name: Fortnite catalogue check
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "43 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/check_fortnite_catalog.py"
+      - ".github/workflows/fortnite-catalog-check.yml"
 
 permissions:
   contents: write
@@ -18,6 +23,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Validate our local catalogue
         run: python scripts/check_fortnite_catalog.py
       - name: Save check report
@@ -29,5 +36,6 @@ jobs:
             echo "No report changes to commit."
           else
             git commit -m "chore: update Fortnite catalogue check"
+            git pull --rebase origin main
             git push
           fi
