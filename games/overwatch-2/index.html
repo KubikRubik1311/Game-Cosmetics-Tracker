@@ -2,19 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131d">
-<meta name="description" content="A future tracker for hero appearances, emotes and profile cosmetics.">
+<meta name="description" content="Search Overwatch 2 hero skins by name, hero and rarity.">
 <link rel="canonical" href="https://kubikrubik1311.github.io/Game-Cosmetics-Tracker/games/overwatch-2/">
-<title>Overwatch 2 Cosmetics Tracker | Cosmetic Tracker</title>
+<title>Overwatch 2 Hero Skins | Cosmetic Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/styles.css"><link rel="stylesheet" href="../../assets/css/game-page.css">
-<script src="../../assets/js/game-page.js" defer></script>
+<script src="../../assets/js/game-page.js" defer></script><script src="../../assets/js/overwatch-catalog.js" defer></script>
 </head>
 <body class="tracker-page">
 <header class="site-header"><a class="brand" href="../../index.html"><span class="brand-mark">C<span>·</span></span><span class="brand-name">COSMETIC<span>TRACKER</span></span></a><button class="language-toggle" type="button" aria-label="Switch language">RU</button></header>
-<main class="tracker-main" data-game data-name="Overwatch 2" data-status-en="PLANNED" data-status-ru="В ПЛАНАХ" data-description-en="A future tracker for hero appearances, emotes and profile cosmetics." data-description-ru="Будущий трекер обликов героев, эмоций и профильной косметики.">
+<main class="tracker-main" data-game data-name="Overwatch 2" data-status-en="CATALOGUE LIVE" data-status-ru="КАТАЛОГ ДОСТУПЕН" data-description-en="Browse hero skins with search and filters." data-description-ru="Каталог обликов героев с поиском и фильтрами.">
 <a class="back-link" href="../../index.html#games">← All games</a>
-<section class="tracker-hero" data-mark="OV"><div class="tracker-kicker">COSMETIC TRACKER</div><h1>Overwatch 2</h1><p>A future tracker for hero appearances, emotes and profile cosmetics.</p><span class="tracker-status">PLANNED</span></section>
-<section class="tracker-section"><h2>Catalogue development</h2><div class="catalog-notice"><h3>This catalogue is not connected yet</h3><p>We will add this game only when a reliable source for suitable character and profile cosmetics is available. No unverified entries are shown.</p><div class="tracker-actions"><a class="button button-primary feedback-link" href="mailto:Danyahubsupport@gmail.com?subject=Overwatch%202%20tracker%20suggestion">Suggest a feature</a><a class="button button-quiet" href="../../index.html#games">All games</a></div></div></section>
+<section class="tracker-hero" data-mark="OV"><div class="tracker-kicker">COSMETIC TRACKER</div><h1>Overwatch 2</h1><p>Browse hero skins with search and filters.</p><span class="tracker-status">CATALOGUE LIVE</span></section>
+<section class="tracker-section ow-catalog">
+<h2>Hero skins</h2>
+<p class="ow-intro">Only character skins are requested from the community data API. Search locally or filter by hero and rarity.</p>
+<div class="ow-controls"><input id="ow-search" type="search" placeholder="Search skins…" autocomplete="off"><select id="ow-hero"><option value="">All heroes</option></select><select id="ow-rarity"><option value="">All rarities</option></select></div>
+<div class="ow-toolbar"><span id="ow-count">Loading skins…</span><button class="button button-quiet" id="ow-more" type="button" hidden>Load more</button></div>
+<div id="ow-status" class="ow-status" role="status">Loading hero skins…</div>
+<div id="ow-grid" class="ow-grid"></div>
+<p class="ow-source">Data source: OverHub community cosmetics API, requested with type=Skin. Independent fan project; not affiliated with Blizzard.</p>
+</section>
 </main><footer class="tracker-footer">Created by Danya within the Danya Hub ecosystem · Independent fan project</footer>
 </body></html>
