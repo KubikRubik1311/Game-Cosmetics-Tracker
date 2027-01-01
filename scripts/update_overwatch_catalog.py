@@ -31,7 +31,7 @@ def fetch_page(page: int) -> dict:
 def main() -> None:
     first = fetch_page(1)
     total_pages = max(1, int(first.get("totalPages") or 1))
-    if total_pages > 100:
+    if total_pages > 250:
         raise RuntimeError(f"Refusing unexpected page count: {total_pages}")
 
     raw_items = list(first["items"])
