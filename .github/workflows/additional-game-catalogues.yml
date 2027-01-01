@@ -8,11 +8,12 @@ on:
       - ".github/workflows/additional-game-catalogues.yml"
   workflow_dispatch:
   schedule:
-    - cron: "13 */12 * * *"
+    - cron: "13 4 * * *"
 
 permissions:
   contents: write
 
+# Shared with the other catalogue writers so only one snapshot writer runs at once.
 concurrency:
   group: cosmetics-tracker-data-writers
   cancel-in-progress: false
@@ -26,15 +27,33 @@ jobs:
           fetch-depth: 0
       - name: Build Minecraft community skins snapshot
         run: python scripts/update_minecraft_catalog.py
-      - name: Commit snapshot
+      - name: Commit snapshot with conflict-safe retry
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/minecraft-cosmetics.json
           if git diff --cached --quiet; then
             echo "Minecraft skin catalogue is already up to date"
-          else
-            git commit -m "Refresh Minecraft community skins catalogue"
-            git pull --rebase origin main
-            git push
+            exit 0
           fi
+          git commit -m "Refresh Minecraft community skins catalogue"
+
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase conflict on attempt $attempt; retrying from latest main"
+              if [ "$attempt" -eq 5 ]; then exit 1; fi
+              sleep $((attempt * 10))
+              continue
+            fi
+            if git push origin HEAD:main; then
+              echo "Minecraft catalogue snapshot published"
+              exit 0
+            fi
+            echo "Push was rejected on attempt $attempt; retrying"
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
