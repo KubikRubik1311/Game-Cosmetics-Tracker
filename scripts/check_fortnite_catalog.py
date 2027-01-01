@@ -2,80 +2,75 @@ import json
 from pathlib import Path
 from datetime import datetime, timezone
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
-from urllib.error import URLError, HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "fortnite-cosmetics.json"
 STATUS = ROOT / "data" / "fortnite-catalog-status.json"
 
-def valid_https(value, field, item_id):
-    if not value:
-        return
-    parsed = urlparse(value)
-    if parsed.scheme != "https" or not parsed.netloc:
-        raise ValueError(f"{item_id}: {field} must be an absolute HTTPS URL")
 
-def check_url(value):
-    request = Request(value, method="HEAD", headers={"User-Agent": "CosmeticTracker-LinkCheck/1.0"})
-    try:
-        with urlopen(request, timeout=10) as response:
-            return f"reachable ({response.status})"
-    except HTTPError as error:
-        return f"check inconclusive (HTTP {error.code})"
-    except (URLError, TimeoutError, ValueError) as error:
-        return f"check inconclusive ({type(error).__name__})"
+def is_https_url(value):
+    if not isinstance(value, str) or not value:
+        return False
+    parsed = urlparse(value)
+    return parsed.scheme == "https" and bool(parsed.netloc)
+
 
 def main():
     data = json.loads(DB.read_text(encoding="utf-8"))
-    if data.get("schemaVersion") != 1 or data.get("game") != "fortnite":
-        raise ValueError("Unsupported database schema or game")
-    items = data.get("items")
-    if not isinstance(items, list):
-        raise ValueError("'items' must be an array")
+    if not isinstance(data, dict) or data.get("status") != 200:
+        raise ValueError("Fortnite API snapshot must contain status=200")
 
-    seen, link_checks = set(), []
-    max_links_per_run = 100
+    items = data.get("data")
+    if not isinstance(items, list):
+        raise ValueError("Fortnite API snapshot field 'data' must be an array")
+
+    seen = set()
+    invalid_images = 0
+    missing_names = 0
     for item in items:
         if not isinstance(item, dict):
-            raise ValueError("Every item must be an object")
+            raise ValueError("Every catalogue item must be an object")
+
         item_id = str(item.get("id", "")).strip()
         if not item_id or item_id in seen:
             raise ValueError(f"Missing or duplicate item id: {item_id!r}")
         seen.add(item_id)
-        for field in ("name", "type", "rarity", "sourceUrl", "verifiedAt"):
-            if not str(item.get(field, "")).strip():
-                raise ValueError(f"{item_id}: missing required field {field}")
-        for field in ("imageUrl", "videoUrl", "sourceUrl"):
-            valid_https(item.get(field, ""), field, item_id)
-        if (item.get("imageUrl") or item.get("videoUrl")) and not item.get("mediaRights"):
-            raise ValueError(f"{item_id}: mediaRights is required when media is attached")
-        if item.get("status", "verified") not in ("verified", "pending"):
-            raise ValueError(f"{item_id}: status must be verified or pending")
 
-        if item.get("status", "verified") == "verified":
-            for field in ("sourceUrl", "imageUrl", "videoUrl"):
-                value = item.get(field, "")
-                if value and len(link_checks) < max_links_per_run:
-                    link_checks.append({
-                        "id": item_id, "field": field, "url": value,
-                        "result": check_url(value)
-                    })
+        if not str(item.get("name", "")).strip():
+            missing_names += 1
+
+        item_type = item.get("type")
+        if not isinstance(item_type, dict) or not (
+            item_type.get("value") or item_type.get("displayValue")
+        ):
+            raise ValueError(f"{item_id}: missing valid type")
+
+        images = item.get("images") or {}
+        if not isinstance(images, dict):
+            raise ValueError(f"{item_id}: images must be an object")
+        for field in ("icon", "featured", "smallIcon"):
+            value = images.get(field)
+            if value and not is_https_url(value):
+                invalid_images += 1
 
     report = {
         "game": "fortnite",
         "checkedAt": datetime.now(timezone.utc).isoformat(),
-        "databaseUpdatedAt": data.get("updatedAt"),
+        "databaseUpdatedAt": data.get("updated"),
         "itemsTotal": len(items),
-        "itemsVerified": sum(1 for item in items if item.get("status", "verified") == "verified"),
-        "itemsPending": sum(1 for item in items if item.get("status") == "pending"),
-        "linksChecked": len(link_checks),
-        "linkCheckLimit": max_links_per_run,
-        "linkChecks": link_checks,
-        "result": "ok"
+        "itemsWithNames": len(items) - missing_names,
+        "itemsMissingNames": missing_names,
+        "itemsWithInvalidImageUrls": invalid_images,
+        "result": "ok" if items and not missing_names and not invalid_images else "warning",
+        "source": "fortnite-api.com",
+        "note": "Structural validation of the locally saved API snapshot; it does not certify that every cosmetic is present or every image is reachable."
     }
-    STATUS.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    STATUS.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
     print(json.dumps(report, ensure_ascii=False))
+
 
 if __name__ == "__main__":
     main()
