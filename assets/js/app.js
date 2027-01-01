@@ -119,7 +119,7 @@ function setLanguage(nextLanguage) {
     ["КАТАЛОГ ДОСТУПЕН","ТАКТИЧЕСКИЙ ШУТЕР","КАТАЛОГ ДОСТУПЕН","Косметика игроков","Карточки игроков, граффити и звания.","Открыть каталог"],
     ["АГЕНТЫ ДОСТУПНЫ","COUNTER-STRIKE","АГЕНТЫ ДОСТУПНЫ","Агенты игроков","63 модели персонажей. Предметы, связанные с оружием, не включены.","Открыть каталог агентов"],
     ["КАТАЛОГ ДОСТУПЕН","ФУТБОЛ НА МАШИНАХ","КАТАЛОГ ДОСТУПЕН","Кастомизация машин","Кузова, декали, колёса, ускорители и другое.","Открыть каталог"],
-    ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В РАЗРАБОТКЕ","Косметика персонажей","Ищем проверенный каталог внешнего вида персонажей.","Следить за обновлениями"],
+    ["ВНЕШНИЙ УКАЗАТЕЛЬ","КОРОЛЕВСКАЯ БИТВА","ВНЕШНИЙ УКАЗАТЕЛЬ","Облики легенд","1 886 обликов 26 персонажей во внешнем справочнике.","Открыть указатель"],
     ["ЧАСТИЧНЫЕ ДАННЫЕ","ГЕРОЙСКИЙ ШУТЕР","ЧАСТИЧНЫЕ ДАННЫЕ","Облики героев","Доступно 250 обликов героев; полный каталог ещё в разработке.","Открыть частичный каталог"],
     ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В РАЗРАБОТКЕ","Каталог одежды","Ищем отдельный проверенный источник одежды и костюмов.","Следить за обновлениями"],
     ["КАТАЛОГ ДОСТУПЕН","ПЕСОЧНИЦА","КАТАЛОГ ДОСТУПЕН","Скины и аксессуары","Скины, плащи и модели носимых украшений.","Открыть каталог"],
@@ -132,7 +132,7 @@ function setLanguage(nextLanguage) {
     ["CATALOGUE LIVE","TACTICAL FPS","CATALOGUE LIVE","Player cosmetics","Player cards, sprays and player titles.","Open catalogue"],
     ["AGENTS LIVE","COUNTER-STRIKE","AGENTS LIVE","Player agents","63 player character agents. No weapon-related items are included.","Open agent catalogue"],
     ["CATALOGUE LIVE","SOCCER MEETS CARS","CATALOGUE LIVE","Car customisation","Car bodies, decals, wheels, boosts and more.","Open catalogue"],
-    ["COMING LATER","HERO BATTLE ROYALE","IN DEVELOPMENT","Character cosmetics","Looking for a verified character-cosmetics catalogue.","Follow updates"],
+    ["LEGEND SKIN INDEX","HERO BATTLE ROYALE","EXTERNAL INDEX","Legend skins","1,886 character skins across 26 legends in an external reference index.","Open skin index"],
     ["PARTIAL DATA","HERO SHOOTER","PARTIAL DATA","Hero skins","250 hero skins available; full catalogue still in development.","Open partial catalogue"],
     ["COMING LATER","BATTLE ROYALE","IN DEVELOPMENT","Clothing & outfits","Looking for a dedicated verified clothing and outfit source.","Follow updates"],
     ["CATALOGUE LIVE","SANDBOX","CATALOGUE LIVE","Skins & accessories","Skins, capes and wearable models.","Open catalogue"],
@@ -144,14 +144,14 @@ function setLanguage(nextLanguage) {
   gameCards.forEach((card, i) => {
     const d = cards[i];
     if (!d) return;
-    card.dataset.status = ["CATALOGUE LIVE", "AGENTS LIVE", "PARTIAL DATA", "КАТАЛОГ ДОСТУПЕН", "АГЕНТЫ ДОСТУПНЫ", "ЧАСТИЧНЫЕ ДАННЫЕ"].includes(d[2]) ? "available" : "planned";
+    card.dataset.status = ["CATALOGUE LIVE", "AGENTS LIVE", "PARTIAL DATA", "EXTERNAL INDEX", "КАТАЛОГ ДОСТУПЕН", "АГЕНТЫ ДОСТУПНЫ", "ЧАСТИЧНЫЕ ДАННЫЕ", "ВНЕШНИЙ УКАЗАТЕЛЬ"].includes(d[2]) ? "available" : "planned";
     card.querySelector(".visual-label").textContent = d[0];
     card.querySelector(".visual-caption").textContent = d[1];
     const status = card.querySelector(".status");
     status.textContent = d[2];
-    status.classList.toggle("status-live", card.dataset.status === "available" && !d[2].includes("PARTIAL") && !d[2].includes("ЧАСТИЧНЫЕ"));
+    status.classList.toggle("status-live", card.dataset.status === "available" && !d[2].includes("PARTIAL") && !d[2].includes("ЧАСТИЧНЫЕ") && !d[2].includes("EXTERNAL") && !d[2].includes("ВНЕШНИЙ"));
     status.classList.toggle("status-planned", card.dataset.status === "planned");
-    status.classList.toggle("status-progress", d[2].includes("PARTIAL") || d[2].includes("ЧАСТИЧНЫЕ"));
+    status.classList.toggle("status-progress", d[2].includes("PARTIAL") || d[2].includes("ЧАСТИЧНЫЕ") || d[2].includes("EXTERNAL") || d[2].includes("ВНЕШНИЙ"));
     status.classList.remove("status-progress");
     card.querySelector(".game-category").textContent = d[3];
     card.querySelector(".game-info p").textContent = d[4];
