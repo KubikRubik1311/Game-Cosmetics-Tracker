@@ -9,7 +9,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 API = "https://overhub.gg/v1/cosmetics"
-PAGE_SIZE = 100
+PAGE_SIZE = 50
+MAX_PAGES = 5
 OUTPUT = Path("data/overwatch-hero-skins.json")
 HEADERS = {
     "Accept": "application/json",
@@ -45,13 +46,18 @@ def fetch_page(page: int) -> dict:
 def main() -> None:
     first = fetch_page(1)
     total_pages = max(1, int(first.get("totalPages") or 1))
-    if total_pages > 250:
-        raise RuntimeError(f"Refusing unexpected page count: {total_pages}")
+    pages_to_fetch = min(total_pages, MAX_PAGES)
 
     raw_items = list(first["items"])
-    for page in range(2, total_pages + 1):
-        time.sleep(1.2)
-        raw_items.extend(fetch_page(page)["items"])
+    pages_loaded = 1
+    for page in range(2, pages_to_fetch + 1):
+        time.sleep(2)
+        try:
+            raw_items.extend(fetch_page(page)["items"])
+            pages_loaded += 1
+        except Exception as error:
+            print(f"Stopping after {pages_loaded} pages; page {page} could not be fetched: {error}")
+            break
 
     items = []
     seen = set()
@@ -89,7 +95,9 @@ def main() -> None:
     snapshot = {
         "source": "OverHub community cosmetics API (type=Skin)",
         "updatedAt": datetime.now(timezone.utc).isoformat(),
-        "total": len(items),
+        "total": int(first.get("total") or len(items)),
+        "pagesLoaded": pages_loaded,
+        "isPartial": pages_loaded < total_pages,
         "items": items,
     }
     temporary = OUTPUT.with_suffix(".json.tmp")
