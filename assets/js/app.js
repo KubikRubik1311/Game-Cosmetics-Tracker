@@ -123,7 +123,7 @@ function setLanguage(nextLanguage) {
     ["КАТАЛОГ ДОСТУПЕН","ГЕРОЙСКИЙ ШУТЕР","В РАЗРАБОТКЕ","Косметика героев","Облики героев, граффити, эмоции и победные позы из текущего магазина.","Открыть каталог"],
     ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В ПЛАНАХ","Одежда и скины оружия","Одежда персонажей, скины оружия и косметика транспорта.","Трекер в планах"],
     ["КАТАЛОГ ДОСТУПЕН","ПЕСОЧНИЦА","В РАЗРАБОТКЕ","Скины игроков","Опубликованные сообществом скины Minecraft с указанием авторов.","Открыть каталог"],
-    ["ПОЗЖЕ","ТАКТИЧЕСКИЙ ШУТЕР","В ПЛАНАХ","Косметика оперативников","Форма оперативников, головные уборы, скины оружия и брелоки.","Трекер в планах"],
+    ["КАТАЛОГ ДОСТУПЕН","ТАКТИЧЕСКИЙ ШУТЕР","В РАЗРАБОТКЕ","Облики оперативников","Форма оперативников, головные уборы и профильная косметика из текущего магазина.","Открыть каталог"],
     ["КАТАЛОГ ДОСТУПЕН","MOBA","В РАЗРАБОТКЕ","Облики чемпионов","Каталог обликов чемпионов с поиском и фильтром по персонажам.","Открыть каталог"]
   ] : [
     ["FIRST TRACKER","BATTLE ROYALE","IN DEVELOPMENT","Cosmetics","Outfits, emotes, pickaxes, gliders and item shop history.","Follow development"],
@@ -134,7 +134,7 @@ function setLanguage(nextLanguage) {
     ["CATALOGUE LIVE","HERO SHOOTER","IN DEVELOPMENT","Hero cosmetics","Hero skins, sprays, emotes and victory poses from the current shop.","Open catalogue"],
     ["COMING LATER","BATTLE ROYALE","PLANNED","Outfits & weapon skins","Character outfits, weapon skins and vehicle cosmetics.","Planned tracker"],
     ["CATALOGUE LIVE","SANDBOX","IN DEVELOPMENT","Player skins","Community-published Minecraft player skins with creator credits.","Open catalogue"],
-    ["COMING LATER","TACTICAL FPS","PLANNED","Operator cosmetics","Operator uniforms, headgear, weapon skins and charms.","Planned tracker"],
+    ["CATALOGUE LIVE","TACTICAL FPS","IN DEVELOPMENT","Operator cosmetics","Operator uniforms, headgear and profile cosmetics from the current shop.","Open catalogue"],
     ["CATALOGUE LIVE","MOBA","IN DEVELOPMENT","Champion skins","Champion skin catalogue with search and champion filters.","Open catalogue"]
   ];
   gameCards.forEach((card, i) => {
