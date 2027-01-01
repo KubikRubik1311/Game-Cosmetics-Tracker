@@ -3,3 +3,38 @@
 
 .visual-lol{background:radial-gradient(circle at 50% 40%,#4b8a9b,#263d55 55%,#172333)}
 .visual-dota{background:radial-gradient(circle at 50% 40%,#a84b3e,#542c32 55%,#251c27)}
+
+
+/* Catalogue cards refresh */
+.game-card{position:relative;border-radius:21px;background:linear-gradient(155deg,#20283a 0%,#171d2b 62%,#141925 100%);box-shadow:0 12px 34px #05081135}
+.game-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#9b8cff,#69d9e8,transparent);opacity:.7;z-index:2}
+.game-card-link{position:relative}
+.game-visual{height:184px;isolation:isolate}
+.game-visual:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 22px #ffffff08,0 0 0 46px #ffffff05;transform:scale(.8);transition:transform .35s,opacity .35s;opacity:.65}
+.game-card:hover .game-visual:before{transform:scale(1);opacity:1}
+.game-visual:after{background:linear-gradient(0deg,#10131df2 0%,#10131d12 75%)}
+.visual-symbol{position:relative;z-index:1;font-size:112px;letter-spacing:-8px;transform:translateY(4px);transition:transform .3s,color .3s}
+.game-card:hover .visual-symbol{transform:translateY(-3px) scale(1.05);color:#ffffff38}
+.game-info{padding:18px 18px 20px}
+.game-meta{min-height:22px}
+.status{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:7px;background:#ffffff09;letter-spacing:.8px}
+.status-live{color:#8de0d4;background:#72e0ce14}
+.status-live:before{content:"";width:6px;height:6px;border-radius:50%;background:#72e0ce;box-shadow:0 0 9px #72e0ce}
+.status-planned{color:#a7adbd;background:#ffffff08}
+.game-category{font-size:8px;letter-spacing:.35px}
+.game-info h3{font-size:20px;letter-spacing:-.4px}
+.game-info p{min-height:61px;font-size:11.5px}
+.card-link{display:inline-flex;align-items:center;gap:7px;padding-top:10px;border-top:1px solid #ffffff12;width:100%;font-size:10px}
+.card-link span{margin-left:auto;color:var(--cyan);font-size:15px}
+.game-card[data-status="available"]{border-color:#72e0ce25}
+.game-card[data-status="available"]:hover{border-color:#72e0ce85}
+.game-card[data-status="planned"] .game-visual{filter:saturate(.72)}
+.visual-apex{background:radial-gradient(circle at 50% 40%,#bd684f,#663b3b 55%,#281e29)}
+.visual-overwatch{background:radial-gradient(circle at 50% 40%,#d29a55,#755039 55%,#29232b)}
+.visual-pubg{background:radial-gradient(circle at 50% 40%,#9c8956,#51452f 55%,#24251f)}
+.visual-minecraft{background:radial-gradient(circle at 50% 40%,#7d9c62,#405b45 55%,#1d2b27)}
+.visual-r6{background:radial-gradient(circle at 50% 40%,#6689a4,#34475e 55%,#1c2635)}
+.visual-lol{background:radial-gradient(circle at 50% 40%,#4b8a9b,#263d55 55%,#172333)}
+.visual-dota{background:radial-gradient(circle at 50% 40%,#a84b3e,#542c32 55%,#251c27)}
+.visual-fall-guys{background:radial-gradient(circle at 50% 40%,#d98dce,#704caa 52%,#282044)}
+@media(max-width:700px){.game-visual{height:135px}.game-info{padding:13px}.game-info h3{font-size:16px}.game-info p{min-height:70px}.visual-symbol{font-size:78px}}
