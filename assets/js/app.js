@@ -119,10 +119,10 @@ function setLanguage(nextLanguage) {
     ["ПОЗЖЕ","ТАКТИЧЕСКИЙ ШУТЕР","В ПЛАНАХ","Скины оружия","Коллекции оружия, наборы и новые косметические предметы.","Трекер в планах"],
     ["ПОЗЖЕ","COUNTER-STRIKE","В ПЛАНАХ","Предметы и отделки","Отделки оружия, наклейки, кейсы и коллекции.","Трекер в планах"],
     ["ПОЗЖЕ","ФУТБОЛ НА МАШИНАХ","В ПЛАНАХ","Кастомизация машин","Декали, колёса, кузова, ускорители и многое другое.","Трекер в планах"],
-    ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В ПЛАНАХ","Облики легенд и оружия","Облики легенд, косметика оружия, баннеры и эмоции.","Трекер в планах"],
-    ["ПОЗЖЕ","ГЕРОЙСКИЙ ШУТЕР","В ПЛАНАХ","Косметика героев","Облики героев, эмоции, вступления и многое другое.","Трекер в планах"],
+    ["КАТАЛОГ ДОСТУПЕН","КОРОЛЕВСКАЯ БИТВА","В РАЗРАБОТКЕ","Облики легенд","Облики легенд, баннеры и эмоции из текущего магазина.","Открыть каталог"],
+    ["КАТАЛОГ ДОСТУПЕН","ГЕРОЙСКИЙ ШУТЕР","В РАЗРАБОТКЕ","Косметика героев","Облики героев, граффити, эмоции и победные позы из текущего магазина.","Открыть каталог"],
     ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В ПЛАНАХ","Одежда и скины оружия","Одежда персонажей, скины оружия и косметика транспорта.","Трекер в планах"],
-    ["ПОЗЖЕ","ПЕСОЧНИЦА","В ПЛАНАХ","Скины и плащи","Скины игроков, плащи и косметическая настройка.","Трекер в планах"],
+    ["КАТАЛОГ ДОСТУПЕН","ПЕСОЧНИЦА","В РАЗРАБОТКЕ","Скины игроков","Опубликованные сообществом скины Minecraft с указанием авторов.","Открыть каталог"],
     ["ПОЗЖЕ","ТАКТИЧЕСКИЙ ШУТЕР","В ПЛАНАХ","Косметика оперативников","Форма оперативников, головные уборы, скины оружия и брелоки.","Трекер в планах"],
     ["КАТАЛОГ ДОСТУПЕН","MOBA","В РАЗРАБОТКЕ","Облики чемпионов","Каталог обликов чемпионов с поиском и фильтром по персонажам.","Открыть каталог"]
   ] : [
@@ -130,10 +130,10 @@ function setLanguage(nextLanguage) {
     ["COMING LATER","TACTICAL FPS","PLANNED","Weapon skins","Weapon collections, bundles and cosmetic releases.","Planned tracker"],
     ["COMING LATER","COUNTER-STRIKE","PLANNED","Items & finishes","Weapon finishes, stickers, cases and collections.","Planned tracker"],
     ["COMING LATER","SOCCER MEETS CARS","PLANNED","Car customisation","Decals, wheels, bodies, boosts and more.","Planned tracker"],
-    ["COMING LATER","HERO BATTLE ROYALE","PLANNED","Legend & weapon skins","Legend skins, weapon cosmetics, banners and emotes.","Planned tracker"],
-    ["COMING LATER","HERO SHOOTER","PLANNED","Hero cosmetics","Hero skins, emotes, highlight intros and more.","Planned tracker"],
+    ["CATALOGUE LIVE","HERO BATTLE ROYALE","IN DEVELOPMENT","Legend cosmetics","Legend skins, banners and emotes from the current shop.","Open catalogue"],
+    ["CATALOGUE LIVE","HERO SHOOTER","IN DEVELOPMENT","Hero cosmetics","Hero skins, sprays, emotes and victory poses from the current shop.","Open catalogue"],
     ["COMING LATER","BATTLE ROYALE","PLANNED","Outfits & weapon skins","Character outfits, weapon skins and vehicle cosmetics.","Planned tracker"],
-    ["COMING LATER","SANDBOX","PLANNED","Skins & capes","Player skins, capes and cosmetic customisation.","Planned tracker"],
+    ["CATALOGUE LIVE","SANDBOX","IN DEVELOPMENT","Player skins","Community-published Minecraft player skins with creator credits.","Open catalogue"],
     ["COMING LATER","TACTICAL FPS","PLANNED","Operator cosmetics","Operator uniforms, headgear, weapon skins and charms.","Planned tracker"],
     ["CATALOGUE LIVE","MOBA","IN DEVELOPMENT","Champion skins","Champion skin catalogue with search and champion filters.","Open catalogue"]
   ];
