@@ -79,12 +79,12 @@
   }
   function setStatus(message, show=true) { status.textContent=message; status.hidden=!show; }
   async function load(reset=false) {
-    if (busy) return;
     if (reset) {
       requestNo++;
+      busy=false;
       nextUrl = null; total=0; loaded=0; grid.innerHTML="";
       more.hidden=true;
-    }
+    } else if (busy) return;
     const token = requestNo;
     const url = reset || !nextUrl ? endpoint(search.value.trim()) : nextUrl;
     busy=true; more.disabled=true; more.textContent=t().loadingMore;
