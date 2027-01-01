@@ -35,7 +35,7 @@ const translations = {
     fortniteDesc: "Outfits, emotes, pickaxes, gliders and item shop history.", follow: "Follow development",
     later: "COMING LATER", tactical: "TACTICAL FPS", weaponSkins: "Player cosmetics", planned: "PLANNED",
     valorantDesc: "Player cards, sprays and player titles.",
-    csCategory: "Items & finishes", counter: "COUNTER-STRIKE", csDesc: "Weapon finishes, stickers, cases and collections.",
+    csCategory: "Items & finishes", counter: "COUNTER-STRIKE", csDesc: "Community and profile cosmetics are not connected yet.",
     rocketCategory: "Car customisation", soccer: "SOCCER meets CARS", rocketDesc: "Decals, wheels, bodies, boosts and more.",
     plannedTracker: "Planned tracker", empty: "No games match that search. Try another name.",
     featuresTitle: "More than a list<span class=\"accent-dot\">.</span>",
@@ -134,7 +134,7 @@ function setLanguage(nextLanguage) {
     ["CATALOGUE LIVE","SOCCER MEETS CARS","CATALOGUE LIVE","Car customisation","Car bodies, decals, wheels, boosts and more.","Open catalogue"],
     ["COMING LATER","HERO BATTLE ROYALE","IN DEVELOPMENT","Character cosmetics","Looking for a verified character-cosmetics catalogue.","Follow updates"],
     ["COMING LATER","HERO SHOOTER","IN DEVELOPMENT","Hero cosmetics","Looking for reliable hero-skin and emote data.","Follow updates"],
-    ["COMING LATER","BATTLE ROYALE","IN DEVELOPMENT","Outfits & cosmetics","Character outfits and other non-weapon cosmetics.","Follow updates"],
+    ["COMING LATER","BATTLE ROYALE","IN DEVELOPMENT","Outfits & cosmetics","Character outfits and other cosmetic items.","Follow updates"],
     ["CATALOGUE LIVE","SANDBOX","CATALOGUE LIVE","Skins & accessories","Skins, capes and wearable models.","Open catalogue"],
     ["COMING LATER","TACTICAL FPS","IN DEVELOPMENT","Operator cosmetics","Looking for verified operator outfits and accessories.","Follow updates"],
     ["CATALOGUE LIVE","MOBA","CATALOGUE LIVE","Champion skins","Champion skin catalogue with search and filters.","Open catalogue"],
@@ -147,7 +147,11 @@ function setLanguage(nextLanguage) {
     card.dataset.status = d[2] === "CATALOGUE LIVE" || d[2] === "КАТАЛОГ ДОСТУПЕН" ? "available" : "planned";
     card.querySelector(".visual-label").textContent = d[0];
     card.querySelector(".visual-caption").textContent = d[1];
-    card.querySelector(".status").textContent = d[2];
+    const status = card.querySelector(".status");
+    status.textContent = d[2];
+    status.classList.toggle("status-live", card.dataset.status === "available");
+    status.classList.toggle("status-planned", card.dataset.status === "planned");
+    status.classList.remove("status-progress");
     card.querySelector(".game-category").textContent = d[3];
     card.querySelector(".game-info p").textContent = d[4];
     card.querySelector(".card-link").innerHTML = d[5] + " <span>↗</span>";
