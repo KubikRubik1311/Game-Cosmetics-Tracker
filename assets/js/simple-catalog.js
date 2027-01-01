@@ -7,7 +7,7 @@
   const filter = document.querySelector("#catalog-filter");
   const count = document.querySelector("#catalog-count");
   const words = {
-    en: {loading:"Loading catalogue…",failed:"Could not load this catalogue right now.",retry:"Try again",search:"Search by name…",all:"All categories",items:"items",download:"Download skin",downloading:"Preparing…",downloadError:"Could not download this skin. Try again.",none:"No items match this search.",source:"Independent community data source. Not affiliated with or endorsed by the game publisher."},
+    en: {loading:"Loading catalogue…",failed:"Could not load this catalogue right now.",retry:"Try again",search:"Search by name…",all:"All categories",items:"items",download:"Download skin",downloading:"Preparing…",downloadError:"Could not download this skin. Try again.",noImage:"Preview unavailable",none:"No items match this search.",source:"Independent community data source. Not affiliated with or endorsed by the game publisher."},
     ru: {loading:"Загружаем каталог…",failed:"Не удалось загрузить каталог. Попробуй позже.",retry:"Повторить",search:"Поиск по названию…",all:"Все категории",items:"предметов",download:"Скачать скин",downloading:"Подготовка…",downloadError:"Не удалось скачать скин. Попробуй ещё раз.",none:"По этому запросу ничего не найдено.",source:"Независимый общественный источник данных. Проект не связан с издателем игры и не одобрен им."}
   };
   let language = document.documentElement.lang === "ru" ? "ru" : "en";
@@ -27,12 +27,13 @@
       (!query || item.name.toLocaleLowerCase().includes(query) || item.category.toLocaleLowerCase().includes(query)));
     count.textContent = shown.length.toLocaleString(language === "ru" ? "ru-RU" : "en-US") + " " + t.items;
     grid.innerHTML = shown.map(item => {
-      const image = item.imageUrl ? '<img loading="lazy" src="' + esc(item.imageUrl) + '" alt="" onerror="this.parentElement.classList.add(\'no-image\');this.remove()">' : "";
+      const imageUrl = item.imageUrl || item.image || "";
+      const image = imageUrl ? '<img loading="lazy" src="' + esc(imageUrl) + '" alt="' + esc(item.name) + '" onerror="this.parentElement.classList.add(\'no-image\');this.remove()">' : "";
       const meta = [localCategory(item.category), item.quality].filter(Boolean).map(esc).join(" · ");
       const download = root.dataset.downloadBase && item.id
         ? '<button type="button" class="simple-download-button" data-skin-download="' + esc(item.id) + '" data-skin-name="' + esc(item.name) + '">' + esc(t.download) + '</button>'
         : "";
-      return '<article class="simple-item-card"><div class="simple-item-art">' + image + (image ? "" : '<span>CT</span>') + '</div><div class="simple-item-info"><h3>' + esc(item.name) + '</h3><p>' + meta + '</p>' + download + '</div></article>';
+      return '<article class="simple-item-card"><div class="simple-item-art' + (image ? "" : " no-image") + '">' + image + (image ? "" : '<span>' + esc(t.noImage) + '</span>') + '</div><div class="simple-item-info"><h3>' + esc(item.name) + '</h3><p>' + meta + '</p>' + download + '</div></article>';
     }).join("");
     if (!shown.length) { grid.innerHTML = '<p class="simple-empty">' + esc(t.none) + '</p>'; }
   }
