@@ -29,5 +29,6 @@ jobs:
             echo "Rocket League catalogue is already up to date"
           else
             git commit -m "Refresh Rocket League cosmetics catalogue"
+            git pull --rebase origin main
             git push
           fi
