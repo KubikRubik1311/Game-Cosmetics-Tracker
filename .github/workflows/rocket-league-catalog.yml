@@ -1,6 +1,11 @@
 name: Refresh Rocket League cosmetics catalogue
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_rocket_league_catalog.py"
+      - ".github/workflows/rocket-league-catalog.yml"
   workflow_dispatch:
   schedule:
     - cron: "47 */12 * * *"
