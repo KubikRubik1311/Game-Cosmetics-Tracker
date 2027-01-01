@@ -117,10 +117,10 @@ function setLanguage(nextLanguage) {
   const cards = language === "ru" ? [
     ["КАТАЛОГ ДОСТУПЕН","КОРОЛЕВСКАЯ БИТВА","КАТАЛОГ ДОСТУПЕН","Библиотека косметики","Облики, эмоции, кирки, дельтапланы и история магазина.","Открыть каталог"],
     ["КАТАЛОГ ДОСТУПЕН","ТАКТИЧЕСКИЙ ШУТЕР","КАТАЛОГ ДОСТУПЕН","Косметика игроков","Карточки игроков, граффити и звания.","Открыть каталог"],
-    ["ПОЗЖЕ","COUNTER-STRIKE","В РАЗРАБОТКЕ","Каталог не подключён","Пока нет подходящего проверенного каталога.","Следить за обновлениями"],
+    ["АГЕНТЫ ДОСТУПНЫ","COUNTER-STRIKE","АГЕНТЫ ДОСТУПНЫ","Агенты игроков","63 модели персонажей. Предметы, связанные с оружием, не включены.","Открыть каталог агентов"],
     ["КАТАЛОГ ДОСТУПЕН","ФУТБОЛ НА МАШИНАХ","КАТАЛОГ ДОСТУПЕН","Кастомизация машин","Кузова, декали, колёса, ускорители и другое.","Открыть каталог"],
     ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В РАЗРАБОТКЕ","Косметика персонажей","Ищем проверенный каталог внешнего вида персонажей.","Следить за обновлениями"],
-    ["ПОЗЖЕ","ГЕРОЙСКИЙ ШУТЕР","В РАЗРАБОТКЕ","Облики героев","Подключаем проверенный каталог обликов героев.","Следить за обновлениями"],
+    ["ЧАСТИЧНЫЕ ДАННЫЕ","ГЕРОЙСКИЙ ШУТЕР","ЧАСТИЧНЫЕ ДАННЫЕ","Облики героев","Доступно 250 обликов героев; полный каталог ещё в разработке.","Открыть частичный каталог"],
     ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В РАЗРАБОТКЕ","Каталог одежды","Ищем отдельный проверенный источник одежды и костюмов.","Следить за обновлениями"],
     ["КАТАЛОГ ДОСТУПЕН","ПЕСОЧНИЦА","КАТАЛОГ ДОСТУПЕН","Скины и аксессуары","Скины, плащи и модели носимых украшений.","Открыть каталог"],
     ["ПОЗЖЕ","ТАКТИЧЕСКИЙ ШУТЕР","В РАЗРАБОТКЕ","Косметика оперативников","Ищем проверенные данные об обликах и аксессуарах.","Следить за обновлениями"],
@@ -130,10 +130,10 @@ function setLanguage(nextLanguage) {
   ] : [
     ["CATALOGUE LIVE","BATTLE ROYALE","CATALOGUE LIVE","Cosmetics library","Outfits, emotes, pickaxes, gliders and item shop history.","Open catalogue"],
     ["CATALOGUE LIVE","TACTICAL FPS","CATALOGUE LIVE","Player cosmetics","Player cards, sprays and player titles.","Open catalogue"],
-    ["COMING LATER","COUNTER-STRIKE","IN DEVELOPMENT","Not connected yet","No suitable verified catalogue source yet.","Follow updates"],
+    ["AGENTS LIVE","COUNTER-STRIKE","AGENTS LIVE","Player agents","63 player character agents. No weapon-related items are included.","Open agent catalogue"],
     ["CATALOGUE LIVE","SOCCER MEETS CARS","CATALOGUE LIVE","Car customisation","Car bodies, decals, wheels, boosts and more.","Open catalogue"],
     ["COMING LATER","HERO BATTLE ROYALE","IN DEVELOPMENT","Character cosmetics","Looking for a verified character-cosmetics catalogue.","Follow updates"],
-    ["COMING LATER","HERO SHOOTER","IN DEVELOPMENT","Hero skins","Connecting a verified hero-skin catalogue.","Follow updates"],
+    ["PARTIAL DATA","HERO SHOOTER","PARTIAL DATA","Hero skins","250 hero skins available; full catalogue still in development.","Open partial catalogue"],
     ["COMING LATER","BATTLE ROYALE","IN DEVELOPMENT","Clothing & outfits","Looking for a dedicated verified clothing and outfit source.","Follow updates"],
     ["CATALOGUE LIVE","SANDBOX","CATALOGUE LIVE","Skins & accessories","Skins, capes and wearable models.","Open catalogue"],
     ["COMING LATER","TACTICAL FPS","IN DEVELOPMENT","Operator cosmetics","Looking for verified operator outfits and accessories.","Follow updates"],
@@ -144,13 +144,14 @@ function setLanguage(nextLanguage) {
   gameCards.forEach((card, i) => {
     const d = cards[i];
     if (!d) return;
-    card.dataset.status = d[2] === "CATALOGUE LIVE" || d[2] === "КАТАЛОГ ДОСТУПЕН" ? "available" : "planned";
+    card.dataset.status = ["CATALOGUE LIVE", "AGENTS LIVE", "PARTIAL DATA", "КАТАЛОГ ДОСТУПЕН", "АГЕНТЫ ДОСТУПНЫ", "ЧАСТИЧНЫЕ ДАННЫЕ"].includes(d[2]) ? "available" : "planned";
     card.querySelector(".visual-label").textContent = d[0];
     card.querySelector(".visual-caption").textContent = d[1];
     const status = card.querySelector(".status");
     status.textContent = d[2];
-    status.classList.toggle("status-live", card.dataset.status === "available");
+    status.classList.toggle("status-live", card.dataset.status === "available" && !d[2].includes("PARTIAL") && !d[2].includes("ЧАСТИЧНЫЕ"));
     status.classList.toggle("status-planned", card.dataset.status === "planned");
+    status.classList.toggle("status-progress", d[2].includes("PARTIAL") || d[2].includes("ЧАСТИЧНЫЕ"));
     status.classList.remove("status-progress");
     card.querySelector(".game-category").textContent = d[3];
     card.querySelector(".game-info p").textContent = d[4];
