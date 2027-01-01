@@ -30,7 +30,7 @@ const translations = {
     explore: "Explore games", what: "What is this?", heroNote: "Built for players, shaped by the community.",
     gamesTitle: "Choose your game<span class=\"accent-dot\">.</span>",
     gamesCopy: "The platform is designed to grow. Pick a game to explore its tracker.",
-    search: "Find a game...", filters: ["All games", "Catalogues live", "In development"],
+    search: "Find a game...", filters: ["All games", "Available trackers", "In development"],
     first: "FIRST TRACKER", battle: "BATTLE ROYALE", inDev: "IN DEVELOPMENT", cosmetics: "Cosmetics",
     fortniteDesc: "Outfits, emotes, pickaxes, gliders and item shop history.", follow: "Follow development",
     later: "COMING LATER", tactical: "TACTICAL FPS", weaponSkins: "Player cosmetics", planned: "PLANNED",
@@ -64,7 +64,7 @@ const translations = {
     explore: "Выбрать игру", what: "О проекте", heroNote: "Создано для игроков и развивается вместе с ними.",
     gamesTitle: "Выбери игру<span class=\"accent-dot\">.</span>",
     gamesCopy: "Платформа будет расширяться. Выбери игру, чтобы перейти к её трекеру.",
-    search: "Найти игру...", filters: ["Все игры", "Каталоги доступны", "В разработке"],
+    search: "Найти игру...", filters: ["Все игры", "Доступные трекеры", "В разработке"],
     first: "ПЕРВЫЙ ТРЕКЕР", battle: "КОРОЛЕВСКАЯ БИТВА", inDev: "В РАЗРАБОТКЕ", cosmetics: "Косметика",
     fortniteDesc: "Облики, эмоции, кирки, дельтапланы и история магазина.",
     follow: "Следить за разработкой", later: "ПОЗЖЕ", tactical: "ТАКТИЧЕСКИЙ ШУТЕР",
@@ -152,7 +152,7 @@ function setLanguage(nextLanguage) {
     status.classList.toggle("status-live", card.dataset.status === "available" && !d[2].includes("PARTIAL") && !d[2].includes("ЧАСТИЧНЫЕ") && !d[2].includes("EXTERNAL") && !d[2].includes("ВНЕШНИЙ"));
     status.classList.toggle("status-planned", card.dataset.status === "planned");
     status.classList.toggle("status-progress", d[2].includes("PARTIAL") || d[2].includes("ЧАСТИЧНЫЕ") || d[2].includes("EXTERNAL") || d[2].includes("ВНЕШНИЙ"));
-    status.classList.remove("status-progress");
+    card.querySelector(".card-link").classList.toggle("muted-link", card.dataset.status === "planned");
     card.querySelector(".game-category").textContent = d[3];
     card.querySelector(".game-info p").textContent = d[4];
     card.querySelector(".card-link").innerHTML = d[5] + " <span>↗</span>";
