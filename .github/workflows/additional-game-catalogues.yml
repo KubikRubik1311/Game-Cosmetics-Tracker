@@ -1,14 +1,10 @@
-name: Refresh additional game cosmetics catalogues
+name: Refresh Minecraft community skins catalogue
 
 on:
   push:
     branches: [main]
     paths:
       - "scripts/update_minecraft_catalog.py"
-      - "scripts/update_apex_catalog.py"
-      - "scripts/update_overwatch_catalog.py"
-      - "scripts/update_rainbow_six_catalog.py"
-      - "scripts/update_pubg_catalog.py"
       - ".github/workflows/additional-game-catalogues.yml"
   workflow_dispatch:
   schedule:
@@ -30,23 +26,15 @@ jobs:
           fetch-depth: 0
       - name: Build Minecraft community skins snapshot
         run: python scripts/update_minecraft_catalog.py
-      - name: Build Apex character cosmetics snapshot
-        run: python scripts/update_apex_catalog.py
-      - name: Build Overwatch hero cosmetics snapshot
-        run: python scripts/update_overwatch_catalog.py
-      - name: Build Rainbow Six Siege operator cosmetics snapshot
-        run: python scripts/update_rainbow_six_catalog.py
-      - name: Build PUBG character cosmetics snapshot
-        run: python scripts/update_pubg_catalog.py
-      - name: Commit all snapshots
+      - name: Commit snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/minecraft-cosmetics.json data/apex-legends-cosmetics.json data/overwatch-2-cosmetics.json data/rainbow-six-siege-cosmetics.json data/pubg-cosmetics.json
+          git add data/minecraft-cosmetics.json
           if git diff --cached --quiet; then
-            echo "Additional game catalogues are already up to date"
+            echo "Minecraft skin catalogue is already up to date"
           else
-            git commit -m "Refresh Apex, Overwatch and Minecraft catalogues"
+            git commit -m "Refresh Minecraft community skins catalogue"
             git pull --rebase origin main
             git push
           fi
