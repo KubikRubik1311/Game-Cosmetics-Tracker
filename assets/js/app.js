@@ -30,7 +30,7 @@ const translations = {
     explore: "Explore games", what: "What is this?", heroNote: "Built for players, shaped by the community.",
     gamesTitle: "Choose your game<span class=\"accent-dot\">.</span>",
     gamesCopy: "The platform is designed to grow. Pick a game to explore its tracker.",
-    search: "Find a game...", filters: ["All games", "In development", "Planned"],
+    search: "Find a game...", filters: ["All games", "Catalogues live", "In development"],
     first: "FIRST TRACKER", battle: "BATTLE ROYALE", inDev: "IN DEVELOPMENT", cosmetics: "Cosmetics",
     fortniteDesc: "Outfits, emotes, pickaxes, gliders and item shop history.", follow: "Follow development",
     later: "COMING LATER", tactical: "TACTICAL FPS", weaponSkins: "Player cosmetics", planned: "PLANNED",
@@ -64,7 +64,7 @@ const translations = {
     explore: "Выбрать игру", what: "О проекте", heroNote: "Создано для игроков и развивается вместе с ними.",
     gamesTitle: "Выбери игру<span class=\"accent-dot\">.</span>",
     gamesCopy: "Платформа будет расширяться. Выбери игру, чтобы перейти к её трекеру.",
-    search: "Найти игру...", filters: ["Все игры", "В разработке", "В планах"],
+    search: "Найти игру...", filters: ["Все игры", "Каталоги доступны", "В разработке"],
     first: "ПЕРВЫЙ ТРЕКЕР", battle: "КОРОЛЕВСКАЯ БИТВА", inDev: "В РАЗРАБОТКЕ", cosmetics: "Косметика",
     fortniteDesc: "Облики, эмоции, кирки, дельтапланы и история магазина.",
     follow: "Следить за разработкой", later: "ПОЗЖЕ", tactical: "ТАКТИЧЕСКИЙ ШУТЕР",
@@ -115,32 +115,36 @@ function setLanguage(nextLanguage) {
   searchInput.setAttribute("aria-label", t.search);
   filterButtons.forEach((button, i) => button.textContent = t.filters[i]);
   const cards = language === "ru" ? [
-    ["ПЕРВЫЙ ТРЕКЕР","КОРОЛЕВСКАЯ БИТВА","В РАЗРАБОТКЕ","Косметика","Облики, эмоции, кирки, дельтапланы и история магазина.","Следить за разработкой"],
-    ["КАТАЛОГ ДОСТУПЕН","ТАКТИЧЕСКИЙ ШУТЕР","В РАЗРАБОТКЕ","Косметика игроков","Карточки игроков, граффити и звания.","Открыть каталог"],
-    ["ПОЗЖЕ","COUNTER-STRIKE","В ПЛАНАХ","Другие предметы","Каталог пока не подключён.","Трекер в планах"],
-    ["ПОЗЖЕ","ФУТБОЛ НА МАШИНАХ","В ПЛАНАХ","Кастомизация машин","Декали, колёса, кузова, ускорители и многое другое.","Трекер в планах"],
-    ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В ПЛАНАХ","Косметика персонажей","Внешний вид персонажей и профильная косметика.","Трекер в планах"],
-    ["ПОЗЖЕ","ГЕРОЙСКИЙ ШУТЕР","В ПЛАНАХ","Косметика героев","Внешний вид героев, эмоции и профильная косметика.","Трекер в планах"],
-    ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В ПЛАНАХ","Одежда и скины оружия","Одежда персонажей, скины оружия и косметика транспорта.","Трекер в планах"],
-    ["КАТАЛОГ ДОСТУПЕН","ПЕСОЧНИЦА","В РАЗРАБОТКЕ","Скины игроков","Опубликованные сообществом скины Minecraft с указанием авторов.","Открыть каталог"],
-    ["ПОЗЖЕ","ТАКТИЧЕСКИЙ ШУТЕР","В ПЛАНАХ","Косметика оперативников","Внешний вид оперативников и профильная косметика.","Трекер в планах"],
-    ["КАТАЛОГ ДОСТУПЕН","MOBA","В РАЗРАБОТКЕ","Облики чемпионов","Каталог обликов чемпионов с поиском и фильтром по персонажам.","Открыть каталог"]
+    ["КАТАЛОГ ДОСТУПЕН","КОРОЛЕВСКАЯ БИТВА","КАТАЛОГ ДОСТУПЕН","Библиотека косметики","Облики, эмоции, кирки, дельтапланы и история магазина.","Открыть каталог"],
+    ["КАТАЛОГ ДОСТУПЕН","ТАКТИЧЕСКИЙ ШУТЕР","КАТАЛОГ ДОСТУПЕН","Косметика игроков","Карточки игроков, граффити и звания.","Открыть каталог"],
+    ["ПОЗЖЕ","COUNTER-STRIKE","В РАЗРАБОТКЕ","Каталог не подключён","Пока нет подходящего проверенного каталога.","Следить за обновлениями"],
+    ["КАТАЛОГ ДОСТУПЕН","ФУТБОЛ НА МАШИНАХ","КАТАЛОГ ДОСТУПЕН","Кастомизация машин","Кузова, декали, колёса, ускорители и другое.","Открыть каталог"],
+    ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В РАЗРАБОТКЕ","Косметика персонажей","Ищем проверенный каталог внешнего вида персонажей.","Следить за обновлениями"],
+    ["ПОЗЖЕ","ГЕРОЙСКИЙ ШУТЕР","В РАЗРАБОТКЕ","Косметика героев","Ищем надёжный источник обликов и эмоций героев.","Следить за обновлениями"],
+    ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В РАЗРАБОТКЕ","Одежда и косметика","Каталог одежды и других неоружейных украшений.","Следить за обновлениями"],
+    ["КАТАЛОГ ДОСТУПЕН","ПЕСОЧНИЦА","КАТАЛОГ ДОСТУПЕН","Скины и аксессуары","Скины, плащи и модели носимых украшений.","Открыть каталог"],
+    ["ПОЗЖЕ","ТАКТИЧЕСКИЙ ШУТЕР","В РАЗРАБОТКЕ","Косметика оперативников","Ищем проверенные данные об обликах и аксессуарах.","Следить за обновлениями"],
+    ["КАТАЛОГ ДОСТУПЕН","MOBA","КАТАЛОГ ДОСТУПЕН","Облики чемпионов","Каталог обликов чемпионов с поиском и фильтрами.","Открыть каталог"],
+    ["КАТАЛОГ ДОСТУПЕН","MOBA","КАТАЛОГ ДОСТУПЕН","Косметика героев","Курьеры, варды, насмешки и оформление профиля.","Открыть каталог"],
+    ["КАТАЛОГ ДОСТУПЕН","КОРОЛЕВСКАЯ ВЕЧЕРИНКА","КАТАЛОГ ДОСТУПЕН","Костюмы и украшения","Костюмы, цвета, узоры, эмоции и косметика профиля.","Открыть каталог"]
   ] : [
-    ["FIRST TRACKER","BATTLE ROYALE","IN DEVELOPMENT","Cosmetics","Outfits, emotes, pickaxes, gliders and item shop history.","Follow development"],
-    ["CATALOGUE LIVE","TACTICAL FPS","IN DEVELOPMENT","Player cosmetics","Player cards, sprays and player titles.","Open catalogue"],
-    ["COMING LATER","COUNTER-STRIKE","PLANNED","Other cosmetics","Catalogue not connected yet.","Planned tracker"],
-    ["COMING LATER","SOCCER MEETS CARS","PLANNED","Car customisation","Decals, wheels, bodies, boosts and more.","Planned tracker"],
-    ["COMING LATER","HERO BATTLE ROYALE","PLANNED","Character cosmetics","Character appearance and profile cosmetics.","Planned tracker"],
-    ["COMING LATER","HERO SHOOTER","PLANNED","Hero cosmetics","Hero appearances, emotes and profile cosmetics.","Planned tracker"],
-    ["COMING LATER","BATTLE ROYALE","PLANNED","Outfits & weapon skins","Character outfits, weapon skins and vehicle cosmetics.","Planned tracker"],
-    ["CATALOGUE LIVE","SANDBOX","IN DEVELOPMENT","Player skins","Community-published Minecraft player skins with creator credits.","Open catalogue"],
-    ["COMING LATER","TACTICAL FPS","PLANNED","Operator cosmetics","Operator appearance and profile cosmetics.","Planned tracker"],
-    ["CATALOGUE LIVE","MOBA","IN DEVELOPMENT","Champion skins","Champion skin catalogue with search and champion filters.","Open catalogue"]
+    ["CATALOGUE LIVE","BATTLE ROYALE","CATALOGUE LIVE","Cosmetics library","Outfits, emotes, pickaxes, gliders and item shop history.","Open catalogue"],
+    ["CATALOGUE LIVE","TACTICAL FPS","CATALOGUE LIVE","Player cosmetics","Player cards, sprays and player titles.","Open catalogue"],
+    ["COMING LATER","COUNTER-STRIKE","IN DEVELOPMENT","Not connected yet","No suitable verified catalogue source yet.","Follow updates"],
+    ["CATALOGUE LIVE","SOCCER MEETS CARS","CATALOGUE LIVE","Car customisation","Car bodies, decals, wheels, boosts and more.","Open catalogue"],
+    ["COMING LATER","HERO BATTLE ROYALE","IN DEVELOPMENT","Character cosmetics","Looking for a verified character-cosmetics catalogue.","Follow updates"],
+    ["COMING LATER","HERO SHOOTER","IN DEVELOPMENT","Hero cosmetics","Looking for reliable hero-skin and emote data.","Follow updates"],
+    ["COMING LATER","BATTLE ROYALE","IN DEVELOPMENT","Outfits & cosmetics","Character outfits and other non-weapon cosmetics.","Follow updates"],
+    ["CATALOGUE LIVE","SANDBOX","CATALOGUE LIVE","Skins & accessories","Skins, capes and wearable models.","Open catalogue"],
+    ["COMING LATER","TACTICAL FPS","IN DEVELOPMENT","Operator cosmetics","Looking for verified operator outfits and accessories.","Follow updates"],
+    ["CATALOGUE LIVE","MOBA","CATALOGUE LIVE","Champion skins","Champion skin catalogue with search and filters.","Open catalogue"],
+    ["CATALOGUE LIVE","MOBA","CATALOGUE LIVE","Hero cosmetics","Couriers, wards, taunts and profile cosmetics.","Open catalogue"],
+    ["CATALOGUE LIVE","PARTY ROYALE","CATALOGUE LIVE","Costumes & cosmetics","Costumes, colours, patterns, emotes and profile cosmetics.","Open catalogue"]
   ];
   gameCards.forEach((card, i) => {
     const d = cards[i];
     if (!d) return;
-    card.querySelector(".visual-label").textContent = d[0];
+    card.dataset.status = d[2] === "CATALOGUE LIVE" || d[2] === "КАТАЛОГ ДОСТУПЕН" ? "available" : "planned";\n    card.querySelector(".visual-label").textContent = d[0];
     card.querySelector(".visual-caption").textContent = d[1];
     card.querySelector(".status").textContent = d[2];
     card.querySelector(".game-category").textContent = d[3];
