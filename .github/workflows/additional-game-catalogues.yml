@@ -33,6 +33,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          snapshot="$(mktemp)"
+          cp data/minecraft-cosmetics.json "$snapshot"
           git add data/minecraft-cosmetics.json
           if git diff --cached --quiet; then
             echo "Minecraft skin catalogue is already up to date"
@@ -44,10 +46,15 @@ jobs:
             git fetch origin main
             if ! git rebase origin/main; then
               git rebase --abort || true
-              echo "Rebase conflict on attempt $attempt; retrying from latest main"
-              if [ "$attempt" -eq 5 ]; then exit 1; fi
-              sleep $((attempt * 10))
-              continue
+              echo "Concurrent snapshot update detected; rebuilding commit on latest main"
+              git reset --hard origin/main
+              cp "$snapshot" data/minecraft-cosmetics.json
+              git add data/minecraft-cosmetics.json
+              if git diff --cached --quiet; then
+                echo "Another run already published this snapshot"
+                exit 0
+              fi
+              git commit -m "Refresh Minecraft community skins catalogue"
             fi
             if git push origin HEAD:main; then
               echo "Minecraft catalogue snapshot published"
