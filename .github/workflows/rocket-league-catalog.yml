@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: rocket-league-catalogue-refresh
+  group: cosmetics-tracker-data-writers
   cancel-in-progress: false
 
 jobs:
