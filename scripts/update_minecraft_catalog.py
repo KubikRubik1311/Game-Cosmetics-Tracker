@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Snapshot public Minecraft community skins from Mosaicary."""
 import json
+import re
 import urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
@@ -19,7 +20,7 @@ def fetch(url):
         return json.load(response)
 
 items = []
-next_url = BASE + "?per=100&sort=new&source=published&size=64"
+next_url = BASE + "?per=100&sort=popular"
 for _ in range(10):
     if not next_url:
         break
@@ -29,6 +30,9 @@ for _ in range(10):
         raise RuntimeError("Unexpected Mosaicary skins response")
     for skin in skins:
         if not isinstance(skin, dict) or not skin.get("id") or not skin.get("name"):
+            continue
+        tags = skin.get("tags") or []
+        if re.search(r"(weapon|gun|rifle|soldier|military|army|camouflage|combat)", str(skin.get("name", "")) + " " + " ".join(tags), re.I):
             continue
         picture = skin.get("picture") or skin.get("render") or ""
         if not picture.startswith("https://mosaicary.com/"):
