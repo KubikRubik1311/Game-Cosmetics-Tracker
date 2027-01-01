@@ -37,3 +37,29 @@
 .simple-item-art.cape-art{background:#171c29}
 .simple-item-art .minecraft-cape-preview{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;padding:12px}
 @media(max-width:600px){.minecraft-tabs{display:grid;grid-template-columns:1fr}.minecraft-tab{width:100%}}
+
+/* Overwatch and PUBG catalogue panels */
+.ow-catalog,.pubg-catalog{margin-top:42px}
+.ow-intro,.pubg-intro{max-width:760px;color:#9da8bc;font-size:13px;line-height:1.7}
+.ow-controls{display:grid;grid-template-columns:minmax(180px,1fr) minmax(150px,.6fr) minmax(140px,.45fr);gap:10px;margin:20px 0}
+.ow-controls input,.ow-controls select{width:100%;min-height:46px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:#171c29;color:var(--text);font:inherit}
+.ow-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#aab5c8;font-size:12px;margin:12px 0}
+.ow-status{padding:14px;border:1px solid var(--line);border-radius:12px;color:#b8c2d4;font-size:13px;margin:14px 0}
+.ow-status:empty{display:none}
+.ow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ow-card{overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:14px;background:#171c29}
+.ow-art{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(140deg,#493c35,#1b202d);color:#e4b16a;font:700 28px 'Space Grotesk'}
+.ow-art img{width:100%;height:100%;object-fit:contain}
+.ow-card-info{padding:12px}
+.ow-card-info h3{margin:0 0 6px;font:700 13px 'Space Grotesk';line-height:1.4}
+.ow-card-info p{margin:0;color:#9da8bc;font-size:11px}
+.ow-card-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:10px}
+.ow-price,.ow-available{padding:4px 7px;border-radius:6px;background:#ffffff0b;color:#b9c5d8}
+.ow-available{color:#8de0d4;background:#72e0ce14}
+.ow-empty{grid-column:1/-1;color:#9da8bc}
+.ow-source,.pubg-source{margin-top:18px;color:#8995a9;font-size:11px;line-height:1.7}
+.pubg-actions{margin:18px 0}
+.pubg-frame-wrap{height:min(1050px,125vh);min-height:620px;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#171c29}
+.pubg-frame-wrap iframe{width:100%;height:100%;border:0;background:#fff}
+@media(max-width:850px){.ow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.ow-controls{grid-template-columns:1fr}.ow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pubg-frame-wrap{height:900px;min-height:700px}}
