@@ -16,7 +16,7 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const localCategory = value => {
     if (language !== "ru") return value;
-    const map = {"Player Card":"Карточка игрока","Spray":"Граффити","Player Title":"Звание игрока","Body":"Кузов","Decal":"Декаль","Wheels":"Колёса","Boost":"Ускоритель","Goal Explosion":"Взрыв ворот","Trail":"След","Antenna":"Антенна","Topper":"Украшение на крышу","Player Banner":"Баннер игрока","Engine Audio":"Звук двигателя","Paint Finish":"Покрытие"};
+    const map = {"Player Card":"Карточка игрока","Spray":"Граффити","Player Title":"Звание игрока","Player Skin":"Скин игрока","Legend Skin":"Облик легенды","Banner":"Баннер","Emote":"Эмоция","Quip":"Реплика","Body":"Кузов","Decal":"Декаль","Wheels":"Колёса","Boost":"Ускоритель","Goal Explosion":"Взрыв ворот","Trail":"След","Antenna":"Антенна","Topper":"Украшение на крышу","Player Banner":"Баннер игрока","Engine Audio":"Звук двигателя","Paint Finish":"Покрытие","Skins ·":"Облики","Sprays":"Граффити","Victory Poses":"Победные позы","Highlight Intros":"Вступления","Player Icons":"Значки игроков","Player Skin":"Скин игрока"};
     return map[value] || value;
   };
   function render() {
