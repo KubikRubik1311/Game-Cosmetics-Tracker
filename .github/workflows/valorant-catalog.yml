@@ -1,6 +1,11 @@
 name: Refresh VALORANT cosmetics catalogue
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_valorant_catalog.py"
+      - ".github/workflows/valorant-catalog.yml"
   workflow_dispatch:
   schedule:
     - cron: "31 */12 * * *"
