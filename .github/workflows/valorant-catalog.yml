@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: valorant-catalogue-refresh
+  group: cosmetics-tracker-data-writers
   cancel-in-progress: false
 
 jobs:
