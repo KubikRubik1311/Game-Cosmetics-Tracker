@@ -116,8 +116,8 @@ function setLanguage(nextLanguage) {
   filterButtons.forEach((button, i) => button.textContent = t.filters[i]);
   const cards = language === "ru" ? [
     ["ПЕРВЫЙ ТРЕКЕР","КОРОЛЕВСКАЯ БИТВА","В РАЗРАБОТКЕ","Косметика","Облики, эмоции, кирки, дельтапланы и история магазина.","Следить за разработкой"],
-    ["ПОЗЖЕ","ТАКТИЧЕСКИЙ ШУТЕР","В ПЛАНАХ","Скины оружия","Коллекции оружия, наборы и новые косметические предметы.","Трекер в планах"],
-    ["ПОЗЖЕ","COUNTER-STRIKE","В ПЛАНАХ","Предметы и отделки","Отделки оружия, наклейки, кейсы и коллекции.","Трекер в планах"],
+    ["КАТАЛОГ ДОСТУПЕН","ТАКТИЧЕСКИЙ ШУТЕР","В РАЗРАБОТКЕ","Косметика игроков","Карточки игроков, граффити и звания.","Открыть каталог"],
+    ["ПОЗЖЕ","COUNTER-STRIKE","В ПЛАНАХ","Другие предметы","Каталог пока не подключён.","Трекер в планах"],
     ["ПОЗЖЕ","ФУТБОЛ НА МАШИНАХ","В ПЛАНАХ","Кастомизация машин","Декали, колёса, кузова, ускорители и многое другое.","Трекер в планах"],
     ["ПОЗЖЕ","КОРОЛЕВСКАЯ БИТВА","В ПЛАНАХ","Косметика персонажей","Внешний вид персонажей и профильная косметика.","Трекер в планах"],
     ["ПОЗЖЕ","ГЕРОЙСКИЙ ШУТЕР","В ПЛАНАХ","Косметика героев","Внешний вид героев, эмоции и профильная косметика.","Трекер в планах"],
@@ -127,8 +127,8 @@ function setLanguage(nextLanguage) {
     ["КАТАЛОГ ДОСТУПЕН","MOBA","В РАЗРАБОТКЕ","Облики чемпионов","Каталог обликов чемпионов с поиском и фильтром по персонажам.","Открыть каталог"]
   ] : [
     ["FIRST TRACKER","BATTLE ROYALE","IN DEVELOPMENT","Cosmetics","Outfits, emotes, pickaxes, gliders and item shop history.","Follow development"],
-    ["COMING LATER","TACTICAL FPS","PLANNED","Weapon skins","Weapon collections, bundles and cosmetic releases.","Planned tracker"],
-    ["COMING LATER","COUNTER-STRIKE","PLANNED","Items & finishes","Weapon finishes, stickers, cases and collections.","Planned tracker"],
+    ["CATALOGUE LIVE","TACTICAL FPS","IN DEVELOPMENT","Player cosmetics","Player cards, sprays and player titles.","Open catalogue"],
+    ["COMING LATER","COUNTER-STRIKE","PLANNED","Other cosmetics","Catalogue not connected yet.","Planned tracker"],
     ["COMING LATER","SOCCER MEETS CARS","PLANNED","Car customisation","Decals, wheels, bodies, boosts and more.","Planned tracker"],
     ["COMING LATER","HERO BATTLE ROYALE","PLANNED","Character cosmetics","Character appearance and profile cosmetics.","Planned tracker"],
     ["COMING LATER","HERO SHOOTER","PLANNED","Hero cosmetics","Hero appearances, emotes and profile cosmetics.","Planned tracker"],
